@@ -63,7 +63,7 @@ class _Controls extends StatelessWidget {
         SailText.primary13('Min bid:'),
         SizedBox(
           width: 130,
-          child: SailTextField(controller: viewModel.minBidController, hintText: '0.00005000'),
+          child: SailTextField(controller: viewModel.minBidController, hintText: '0.00000100'),
         ),
         SailText.primary13('Max bid:'),
         SizedBox(
