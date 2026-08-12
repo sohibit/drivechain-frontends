@@ -6,16 +6,28 @@ import (
 	"testing"
 )
 
+// embeddedGeneration is the drynet networks.json ships with. Bump it whenever
+// the embedded catalog is refreshed from the published document.
+const embeddedGeneration = "drynet4"
+
 func TestEmbeddedCatalogParses(t *testing.T) {
 	c, fromDisk := Load(t.TempDir())
 	if fromDisk {
 		t.Fatal("empty dir must not report a cached catalog")
 	}
-	if got := c.DrynetID(); got != "drynet2" {
-		t.Errorf("embedded DrynetID() = %q, want drynet2", got)
+	if got := c.DrynetID(); got != embeddedGeneration {
+		t.Errorf("embedded DrynetID() = %q, want %s", got, embeddedGeneration)
 	}
 	if _, ok := c.ByFamily(FamilyECash); !ok {
 		t.Error("embedded catalog must carry an ecash network")
+	}
+}
+
+// Every generation seeds on its own port, so the embedded document must carry
+// the peer — inventing one from the id is what wrote drynet4 with :8335.
+func TestEmbeddedCatalogPublishesPeers(t *testing.T) {
+	if got := EmbeddedPeer(embeddedGeneration); got == "" {
+		t.Errorf("EmbeddedPeer(%s) is empty, want the published seed address", embeddedGeneration)
 	}
 }
 
@@ -30,6 +42,25 @@ func TestDrynetIDPicksNewestGeneration(t *testing.T) {
 	}}
 	if got := c.DrynetID(); got != "drynet10" {
 		t.Errorf("DrynetID() = %q, want drynet10", got)
+	}
+}
+
+// A generation that publishes no snapshot bootstraps from the newest older one.
+func TestSnapshotForECashFallsBackToAnOlderGeneration(t *testing.T) {
+	c := Catalog{Networks: []Network{
+		{ID: "drynet2", Family: FamilyECash, AssumeUTXO: &AssumeUTXO{Height: 2}},
+		{ID: "drynet3", Family: FamilyECash, AssumeUTXO: &AssumeUTXO{Height: 3}},
+		{ID: "drynet4", Family: FamilyECash},
+	}}
+	got := c.SnapshotForECash("drynet4")
+	if got == nil || got.Height != 3 {
+		t.Errorf("SnapshotForECash(drynet4) = %v, want the drynet3 snapshot", got)
+	}
+	if own := c.SnapshotForECash("drynet3"); own == nil || own.Height != 3 {
+		t.Errorf("SnapshotForECash(drynet3) = %v, want its own snapshot", own)
+	}
+	if none := c.SnapshotForECash("drynet1"); none != nil {
+		t.Errorf("SnapshotForECash(drynet1) = %v, want nil — no older generation has one", none)
 	}
 }
 
@@ -71,8 +102,8 @@ func TestCorruptCacheFallsBackToEmbedded(t *testing.T) {
 	if fromDisk {
 		t.Error("corrupt cache must not report as from disk")
 	}
-	if c.DrynetID() != "drynet2" {
-		t.Errorf("DrynetID() = %q, want the embedded drynet2", c.DrynetID())
+	if c.DrynetID() != embeddedGeneration {
+		t.Errorf("DrynetID() = %q, want the embedded %s", c.DrynetID(), embeddedGeneration)
 	}
 }
 

@@ -166,6 +166,26 @@ func generationNumber(id string) int {
 	return n
 }
 
+// SnapshotForECash returns the snapshot published for an eCash generation,
+// falling back to the newest older generation that has one. Every generation
+// forks the same mainnet history, so an older snapshot still bootstraps it.
+func (c Catalog) SnapshotForECash(id string) *AssumeUTXO {
+	generation := generationNumber(id)
+	var best *AssumeUTXO
+	bestGen := -1
+	for _, n := range c.Networks {
+		if n.Family != FamilyECash || n.AssumeUTXO == nil {
+			continue
+		}
+		g := generationNumber(n.ID)
+		if g > generation || g <= bestGen {
+			continue
+		}
+		best, bestGen = n.AssumeUTXO, g
+	}
+	return best
+}
+
 // DrynetID returns the live drynet generation id (e.g. "drynet3"), or "" when
 // the catalog carries no eCash entry.
 func (c Catalog) DrynetID() string {
@@ -224,6 +244,20 @@ func EmbeddedDrynetID() string {
 		return ""
 	}
 	return c.DrynetID()
+}
+
+// EmbeddedPeer is the seed address the compiled-in catalog publishes for a
+// network id, empty when it lists none.
+func EmbeddedPeer(id string) string {
+	c, err := parse(embedded)
+	if err != nil {
+		return ""
+	}
+	n, ok := c.ByID(id)
+	if !ok {
+		return ""
+	}
+	return n.P2P.Address
 }
 
 // Fetch downloads and parses the live catalog.

@@ -146,6 +146,9 @@ func (o *Orchestrator) publishedSnapshot() *netcatalog.AssumeUTXO {
 	if !ok {
 		return nil
 	}
+	if entry.Family == netcatalog.FamilyECash {
+		return cat.SnapshotForECash(entry.ID)
+	}
 	return entry.AssumeUTXO
 }
 
