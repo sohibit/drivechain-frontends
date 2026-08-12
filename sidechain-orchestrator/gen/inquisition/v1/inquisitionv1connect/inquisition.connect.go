@@ -64,6 +64,21 @@ const (
 	InquisitionServiceListTransactionsProcedure = "/inquisition.v1.InquisitionService/ListTransactions"
 	// InquisitionServiceStopProcedure is the fully-qualified name of the InquisitionService's Stop RPC.
 	InquisitionServiceStopProcedure = "/inquisition.v1.InquisitionService/Stop"
+	// InquisitionServiceWithdrawProcedure is the fully-qualified name of the InquisitionService's
+	// Withdraw RPC.
+	InquisitionServiceWithdrawProcedure = "/inquisition.v1.InquisitionService/Withdraw"
+	// InquisitionServiceListWithdrawalRequestsProcedure is the fully-qualified name of the
+	// InquisitionService's ListWithdrawalRequests RPC.
+	InquisitionServiceListWithdrawalRequestsProcedure = "/inquisition.v1.InquisitionService/ListWithdrawalRequests"
+	// InquisitionServiceCreateBundleProcedure is the fully-qualified name of the InquisitionService's
+	// CreateBundle RPC.
+	InquisitionServiceCreateBundleProcedure = "/inquisition.v1.InquisitionService/CreateBundle"
+	// InquisitionServiceGetPendingWithdrawalBundleProcedure is the fully-qualified name of the
+	// InquisitionService's GetPendingWithdrawalBundle RPC.
+	InquisitionServiceGetPendingWithdrawalBundleProcedure = "/inquisition.v1.InquisitionService/GetPendingWithdrawalBundle"
+	// InquisitionServiceGetLatestFailedWithdrawalBundleHeightProcedure is the fully-qualified name of
+	// the InquisitionService's GetLatestFailedWithdrawalBundleHeight RPC.
+	InquisitionServiceGetLatestFailedWithdrawalBundleHeightProcedure = "/inquisition.v1.InquisitionService/GetLatestFailedWithdrawalBundleHeight"
 )
 
 // InquisitionServiceClient is a client for the inquisition.v1.InquisitionService service.
@@ -90,6 +105,18 @@ type InquisitionServiceClient interface {
 	ListTransactions(context.Context, *connect.Request[v1.ListTransactionsRequest]) (*connect.Response[v1.ListTransactionsResponse], error)
 	// Stop the node.
 	Stop(context.Context, *connect.Request[v1.StopRequest]) (*connect.Response[v1.StopResponse], error)
+	// Peg out. The coins are held, not destroyed: they stay yours until the
+	// mainchain pays out the bundle carrying this, and return if it never does.
+	Withdraw(context.Context, *connect.Request[v1.WithdrawRequest]) (*connect.Response[v1.WithdrawResponse], error)
+	// Withdrawals waiting to be bundled, oldest first.
+	ListWithdrawalRequests(context.Context, *connect.Request[v1.ListWithdrawalRequestsRequest]) (*connect.Response[v1.ListWithdrawalRequestsResponse], error)
+	// Sweep the oldest pending withdrawals into a bundle for the next block, and
+	// return the blinded M6 to hand to the enforcer.
+	CreateBundle(context.Context, *connect.Request[v1.CreateBundleRequest]) (*connect.Response[v1.CreateBundleResponse], error)
+	// The bundle awaiting a mainchain verdict, if any.
+	GetPendingWithdrawalBundle(context.Context, *connect.Request[v1.GetPendingWithdrawalBundleRequest]) (*connect.Response[v1.GetPendingWithdrawalBundleResponse], error)
+	// Height of the most recent block that handed a failed bundle back.
+	GetLatestFailedWithdrawalBundleHeight(context.Context, *connect.Request[v1.GetLatestFailedWithdrawalBundleHeightRequest]) (*connect.Response[v1.GetLatestFailedWithdrawalBundleHeightResponse], error)
 }
 
 // NewInquisitionServiceClient constructs a client for the inquisition.v1.InquisitionService
@@ -169,22 +196,57 @@ func NewInquisitionServiceClient(httpClient connect.HTTPClient, baseURL string, 
 			connect.WithSchema(inquisitionServiceMethods.ByName("Stop")),
 			connect.WithClientOptions(opts...),
 		),
+		withdraw: connect.NewClient[v1.WithdrawRequest, v1.WithdrawResponse](
+			httpClient,
+			baseURL+InquisitionServiceWithdrawProcedure,
+			connect.WithSchema(inquisitionServiceMethods.ByName("Withdraw")),
+			connect.WithClientOptions(opts...),
+		),
+		listWithdrawalRequests: connect.NewClient[v1.ListWithdrawalRequestsRequest, v1.ListWithdrawalRequestsResponse](
+			httpClient,
+			baseURL+InquisitionServiceListWithdrawalRequestsProcedure,
+			connect.WithSchema(inquisitionServiceMethods.ByName("ListWithdrawalRequests")),
+			connect.WithClientOptions(opts...),
+		),
+		createBundle: connect.NewClient[v1.CreateBundleRequest, v1.CreateBundleResponse](
+			httpClient,
+			baseURL+InquisitionServiceCreateBundleProcedure,
+			connect.WithSchema(inquisitionServiceMethods.ByName("CreateBundle")),
+			connect.WithClientOptions(opts...),
+		),
+		getPendingWithdrawalBundle: connect.NewClient[v1.GetPendingWithdrawalBundleRequest, v1.GetPendingWithdrawalBundleResponse](
+			httpClient,
+			baseURL+InquisitionServiceGetPendingWithdrawalBundleProcedure,
+			connect.WithSchema(inquisitionServiceMethods.ByName("GetPendingWithdrawalBundle")),
+			connect.WithClientOptions(opts...),
+		),
+		getLatestFailedWithdrawalBundleHeight: connect.NewClient[v1.GetLatestFailedWithdrawalBundleHeightRequest, v1.GetLatestFailedWithdrawalBundleHeightResponse](
+			httpClient,
+			baseURL+InquisitionServiceGetLatestFailedWithdrawalBundleHeightProcedure,
+			connect.WithSchema(inquisitionServiceMethods.ByName("GetLatestFailedWithdrawalBundleHeight")),
+			connect.WithClientOptions(opts...),
+		),
 	}
 }
 
 // inquisitionServiceClient implements InquisitionServiceClient.
 type inquisitionServiceClient struct {
-	getBlockCount     *connect.Client[v1.GetBlockCountRequest, v1.GetBlockCountResponse]
-	getBlockchainInfo *connect.Client[v1.GetBlockchainInfoRequest, v1.GetBlockchainInfoResponse]
-	getSidechainInfo  *connect.Client[v1.GetSidechainInfoRequest, v1.GetSidechainInfoResponse]
-	getMainchainTip   *connect.Client[v1.GetMainchainTipRequest, v1.GetMainchainTipResponse]
-	getBmmCommitment  *connect.Client[v1.GetBmmCommitmentRequest, v1.GetBmmCommitmentResponse]
-	getNewAddress     *connect.Client[v1.GetNewAddressRequest, v1.GetNewAddressResponse]
-	send              *connect.Client[v1.SendRequest, v1.SendResponse]
-	estimateFee       *connect.Client[v1.EstimateFeeRequest, v1.EstimateFeeResponse]
-	listUtxos         *connect.Client[v1.ListUtxosRequest, v1.ListUtxosResponse]
-	listTransactions  *connect.Client[v1.ListTransactionsRequest, v1.ListTransactionsResponse]
-	stop              *connect.Client[v1.StopRequest, v1.StopResponse]
+	getBlockCount                         *connect.Client[v1.GetBlockCountRequest, v1.GetBlockCountResponse]
+	getBlockchainInfo                     *connect.Client[v1.GetBlockchainInfoRequest, v1.GetBlockchainInfoResponse]
+	getSidechainInfo                      *connect.Client[v1.GetSidechainInfoRequest, v1.GetSidechainInfoResponse]
+	getMainchainTip                       *connect.Client[v1.GetMainchainTipRequest, v1.GetMainchainTipResponse]
+	getBmmCommitment                      *connect.Client[v1.GetBmmCommitmentRequest, v1.GetBmmCommitmentResponse]
+	getNewAddress                         *connect.Client[v1.GetNewAddressRequest, v1.GetNewAddressResponse]
+	send                                  *connect.Client[v1.SendRequest, v1.SendResponse]
+	estimateFee                           *connect.Client[v1.EstimateFeeRequest, v1.EstimateFeeResponse]
+	listUtxos                             *connect.Client[v1.ListUtxosRequest, v1.ListUtxosResponse]
+	listTransactions                      *connect.Client[v1.ListTransactionsRequest, v1.ListTransactionsResponse]
+	stop                                  *connect.Client[v1.StopRequest, v1.StopResponse]
+	withdraw                              *connect.Client[v1.WithdrawRequest, v1.WithdrawResponse]
+	listWithdrawalRequests                *connect.Client[v1.ListWithdrawalRequestsRequest, v1.ListWithdrawalRequestsResponse]
+	createBundle                          *connect.Client[v1.CreateBundleRequest, v1.CreateBundleResponse]
+	getPendingWithdrawalBundle            *connect.Client[v1.GetPendingWithdrawalBundleRequest, v1.GetPendingWithdrawalBundleResponse]
+	getLatestFailedWithdrawalBundleHeight *connect.Client[v1.GetLatestFailedWithdrawalBundleHeightRequest, v1.GetLatestFailedWithdrawalBundleHeightResponse]
 }
 
 // GetBlockCount calls inquisition.v1.InquisitionService.GetBlockCount.
@@ -242,6 +304,32 @@ func (c *inquisitionServiceClient) Stop(ctx context.Context, req *connect.Reques
 	return c.stop.CallUnary(ctx, req)
 }
 
+// Withdraw calls inquisition.v1.InquisitionService.Withdraw.
+func (c *inquisitionServiceClient) Withdraw(ctx context.Context, req *connect.Request[v1.WithdrawRequest]) (*connect.Response[v1.WithdrawResponse], error) {
+	return c.withdraw.CallUnary(ctx, req)
+}
+
+// ListWithdrawalRequests calls inquisition.v1.InquisitionService.ListWithdrawalRequests.
+func (c *inquisitionServiceClient) ListWithdrawalRequests(ctx context.Context, req *connect.Request[v1.ListWithdrawalRequestsRequest]) (*connect.Response[v1.ListWithdrawalRequestsResponse], error) {
+	return c.listWithdrawalRequests.CallUnary(ctx, req)
+}
+
+// CreateBundle calls inquisition.v1.InquisitionService.CreateBundle.
+func (c *inquisitionServiceClient) CreateBundle(ctx context.Context, req *connect.Request[v1.CreateBundleRequest]) (*connect.Response[v1.CreateBundleResponse], error) {
+	return c.createBundle.CallUnary(ctx, req)
+}
+
+// GetPendingWithdrawalBundle calls inquisition.v1.InquisitionService.GetPendingWithdrawalBundle.
+func (c *inquisitionServiceClient) GetPendingWithdrawalBundle(ctx context.Context, req *connect.Request[v1.GetPendingWithdrawalBundleRequest]) (*connect.Response[v1.GetPendingWithdrawalBundleResponse], error) {
+	return c.getPendingWithdrawalBundle.CallUnary(ctx, req)
+}
+
+// GetLatestFailedWithdrawalBundleHeight calls
+// inquisition.v1.InquisitionService.GetLatestFailedWithdrawalBundleHeight.
+func (c *inquisitionServiceClient) GetLatestFailedWithdrawalBundleHeight(ctx context.Context, req *connect.Request[v1.GetLatestFailedWithdrawalBundleHeightRequest]) (*connect.Response[v1.GetLatestFailedWithdrawalBundleHeightResponse], error) {
+	return c.getLatestFailedWithdrawalBundleHeight.CallUnary(ctx, req)
+}
+
 // InquisitionServiceHandler is an implementation of the inquisition.v1.InquisitionService service.
 type InquisitionServiceHandler interface {
 	// Get current block count.
@@ -266,6 +354,18 @@ type InquisitionServiceHandler interface {
 	ListTransactions(context.Context, *connect.Request[v1.ListTransactionsRequest]) (*connect.Response[v1.ListTransactionsResponse], error)
 	// Stop the node.
 	Stop(context.Context, *connect.Request[v1.StopRequest]) (*connect.Response[v1.StopResponse], error)
+	// Peg out. The coins are held, not destroyed: they stay yours until the
+	// mainchain pays out the bundle carrying this, and return if it never does.
+	Withdraw(context.Context, *connect.Request[v1.WithdrawRequest]) (*connect.Response[v1.WithdrawResponse], error)
+	// Withdrawals waiting to be bundled, oldest first.
+	ListWithdrawalRequests(context.Context, *connect.Request[v1.ListWithdrawalRequestsRequest]) (*connect.Response[v1.ListWithdrawalRequestsResponse], error)
+	// Sweep the oldest pending withdrawals into a bundle for the next block, and
+	// return the blinded M6 to hand to the enforcer.
+	CreateBundle(context.Context, *connect.Request[v1.CreateBundleRequest]) (*connect.Response[v1.CreateBundleResponse], error)
+	// The bundle awaiting a mainchain verdict, if any.
+	GetPendingWithdrawalBundle(context.Context, *connect.Request[v1.GetPendingWithdrawalBundleRequest]) (*connect.Response[v1.GetPendingWithdrawalBundleResponse], error)
+	// Height of the most recent block that handed a failed bundle back.
+	GetLatestFailedWithdrawalBundleHeight(context.Context, *connect.Request[v1.GetLatestFailedWithdrawalBundleHeightRequest]) (*connect.Response[v1.GetLatestFailedWithdrawalBundleHeightResponse], error)
 }
 
 // NewInquisitionServiceHandler builds an HTTP handler from the service implementation. It returns
@@ -341,6 +441,36 @@ func NewInquisitionServiceHandler(svc InquisitionServiceHandler, opts ...connect
 		connect.WithSchema(inquisitionServiceMethods.ByName("Stop")),
 		connect.WithHandlerOptions(opts...),
 	)
+	inquisitionServiceWithdrawHandler := connect.NewUnaryHandler(
+		InquisitionServiceWithdrawProcedure,
+		svc.Withdraw,
+		connect.WithSchema(inquisitionServiceMethods.ByName("Withdraw")),
+		connect.WithHandlerOptions(opts...),
+	)
+	inquisitionServiceListWithdrawalRequestsHandler := connect.NewUnaryHandler(
+		InquisitionServiceListWithdrawalRequestsProcedure,
+		svc.ListWithdrawalRequests,
+		connect.WithSchema(inquisitionServiceMethods.ByName("ListWithdrawalRequests")),
+		connect.WithHandlerOptions(opts...),
+	)
+	inquisitionServiceCreateBundleHandler := connect.NewUnaryHandler(
+		InquisitionServiceCreateBundleProcedure,
+		svc.CreateBundle,
+		connect.WithSchema(inquisitionServiceMethods.ByName("CreateBundle")),
+		connect.WithHandlerOptions(opts...),
+	)
+	inquisitionServiceGetPendingWithdrawalBundleHandler := connect.NewUnaryHandler(
+		InquisitionServiceGetPendingWithdrawalBundleProcedure,
+		svc.GetPendingWithdrawalBundle,
+		connect.WithSchema(inquisitionServiceMethods.ByName("GetPendingWithdrawalBundle")),
+		connect.WithHandlerOptions(opts...),
+	)
+	inquisitionServiceGetLatestFailedWithdrawalBundleHeightHandler := connect.NewUnaryHandler(
+		InquisitionServiceGetLatestFailedWithdrawalBundleHeightProcedure,
+		svc.GetLatestFailedWithdrawalBundleHeight,
+		connect.WithSchema(inquisitionServiceMethods.ByName("GetLatestFailedWithdrawalBundleHeight")),
+		connect.WithHandlerOptions(opts...),
+	)
 	return "/inquisition.v1.InquisitionService/", http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		switch r.URL.Path {
 		case InquisitionServiceGetBlockCountProcedure:
@@ -365,6 +495,16 @@ func NewInquisitionServiceHandler(svc InquisitionServiceHandler, opts ...connect
 			inquisitionServiceListTransactionsHandler.ServeHTTP(w, r)
 		case InquisitionServiceStopProcedure:
 			inquisitionServiceStopHandler.ServeHTTP(w, r)
+		case InquisitionServiceWithdrawProcedure:
+			inquisitionServiceWithdrawHandler.ServeHTTP(w, r)
+		case InquisitionServiceListWithdrawalRequestsProcedure:
+			inquisitionServiceListWithdrawalRequestsHandler.ServeHTTP(w, r)
+		case InquisitionServiceCreateBundleProcedure:
+			inquisitionServiceCreateBundleHandler.ServeHTTP(w, r)
+		case InquisitionServiceGetPendingWithdrawalBundleProcedure:
+			inquisitionServiceGetPendingWithdrawalBundleHandler.ServeHTTP(w, r)
+		case InquisitionServiceGetLatestFailedWithdrawalBundleHeightProcedure:
+			inquisitionServiceGetLatestFailedWithdrawalBundleHeightHandler.ServeHTTP(w, r)
 		default:
 			http.NotFound(w, r)
 		}
@@ -416,4 +556,24 @@ func (UnimplementedInquisitionServiceHandler) ListTransactions(context.Context, 
 
 func (UnimplementedInquisitionServiceHandler) Stop(context.Context, *connect.Request[v1.StopRequest]) (*connect.Response[v1.StopResponse], error) {
 	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("inquisition.v1.InquisitionService.Stop is not implemented"))
+}
+
+func (UnimplementedInquisitionServiceHandler) Withdraw(context.Context, *connect.Request[v1.WithdrawRequest]) (*connect.Response[v1.WithdrawResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("inquisition.v1.InquisitionService.Withdraw is not implemented"))
+}
+
+func (UnimplementedInquisitionServiceHandler) ListWithdrawalRequests(context.Context, *connect.Request[v1.ListWithdrawalRequestsRequest]) (*connect.Response[v1.ListWithdrawalRequestsResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("inquisition.v1.InquisitionService.ListWithdrawalRequests is not implemented"))
+}
+
+func (UnimplementedInquisitionServiceHandler) CreateBundle(context.Context, *connect.Request[v1.CreateBundleRequest]) (*connect.Response[v1.CreateBundleResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("inquisition.v1.InquisitionService.CreateBundle is not implemented"))
+}
+
+func (UnimplementedInquisitionServiceHandler) GetPendingWithdrawalBundle(context.Context, *connect.Request[v1.GetPendingWithdrawalBundleRequest]) (*connect.Response[v1.GetPendingWithdrawalBundleResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("inquisition.v1.InquisitionService.GetPendingWithdrawalBundle is not implemented"))
+}
+
+func (UnimplementedInquisitionServiceHandler) GetLatestFailedWithdrawalBundleHeight(context.Context, *connect.Request[v1.GetLatestFailedWithdrawalBundleHeightRequest]) (*connect.Response[v1.GetLatestFailedWithdrawalBundleHeightResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("inquisition.v1.InquisitionService.GetLatestFailedWithdrawalBundleHeight is not implemented"))
 }

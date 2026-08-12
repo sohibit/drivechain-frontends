@@ -1205,6 +1205,670 @@ func (*StopResponse) Descriptor() ([]byte, []int) {
 	return file_inquisition_v1_inquisition_proto_rawDescGZIP(), []int{23}
 }
 
+type WithdrawRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Mainchain address to pay.
+	Address string `protobuf:"bytes,1,opt,name=address,proto3" json:"address,omitempty"`
+	// What the mainchain should pay out.
+	AmountSats int64 `protobuf:"varint,2,opt,name=amount_sats,json=amountSats,proto3" json:"amount_sats,omitempty"`
+	// Fee for the sidechain transaction that registers the request.
+	SidechainFeeSats int64 `protobuf:"varint,3,opt,name=sidechain_fee_sats,json=sidechainFeeSats,proto3" json:"sidechain_fee_sats,omitempty"`
+	// Left to mainchain miners by the bundle. Paid out of the encumbered total.
+	MainchainFeeSats int64 `protobuf:"varint,4,opt,name=mainchain_fee_sats,json=mainchainFeeSats,proto3" json:"mainchain_fee_sats,omitempty"`
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
+}
+
+func (x *WithdrawRequest) Reset() {
+	*x = WithdrawRequest{}
+	mi := &file_inquisition_v1_inquisition_proto_msgTypes[24]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *WithdrawRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*WithdrawRequest) ProtoMessage() {}
+
+func (x *WithdrawRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_inquisition_v1_inquisition_proto_msgTypes[24]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use WithdrawRequest.ProtoReflect.Descriptor instead.
+func (*WithdrawRequest) Descriptor() ([]byte, []int) {
+	return file_inquisition_v1_inquisition_proto_rawDescGZIP(), []int{24}
+}
+
+func (x *WithdrawRequest) GetAddress() string {
+	if x != nil {
+		return x.Address
+	}
+	return ""
+}
+
+func (x *WithdrawRequest) GetAmountSats() int64 {
+	if x != nil {
+		return x.AmountSats
+	}
+	return 0
+}
+
+func (x *WithdrawRequest) GetSidechainFeeSats() int64 {
+	if x != nil {
+		return x.SidechainFeeSats
+	}
+	return 0
+}
+
+func (x *WithdrawRequest) GetMainchainFeeSats() int64 {
+	if x != nil {
+		return x.MainchainFeeSats
+	}
+	return 0
+}
+
+type WithdrawResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Txid          string                 `protobuf:"bytes,1,opt,name=txid,proto3" json:"txid,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *WithdrawResponse) Reset() {
+	*x = WithdrawResponse{}
+	mi := &file_inquisition_v1_inquisition_proto_msgTypes[25]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *WithdrawResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*WithdrawResponse) ProtoMessage() {}
+
+func (x *WithdrawResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_inquisition_v1_inquisition_proto_msgTypes[25]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use WithdrawResponse.ProtoReflect.Descriptor instead.
+func (*WithdrawResponse) Descriptor() ([]byte, []int) {
+	return file_inquisition_v1_inquisition_proto_rawDescGZIP(), []int{25}
+}
+
+func (x *WithdrawResponse) GetTxid() string {
+	if x != nil {
+		return x.Txid
+	}
+	return ""
+}
+
+// One withdrawal waiting to be bundled.
+type WithdrawalRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	Txid  string                 `protobuf:"bytes,1,opt,name=txid,proto3" json:"txid,omitempty"`
+	Vout  uint32                 `protobuf:"varint,2,opt,name=vout,proto3" json:"vout,omitempty"`
+	// Encumbered total: payout plus the mainchain fee.
+	AmountSats       int64 `protobuf:"varint,3,opt,name=amount_sats,json=amountSats,proto3" json:"amount_sats,omitempty"`
+	MainchainFeeSats int64 `protobuf:"varint,4,opt,name=mainchain_fee_sats,json=mainchainFeeSats,proto3" json:"mainchain_fee_sats,omitempty"`
+	PayoutSats       int64 `protobuf:"varint,5,opt,name=payout_sats,json=payoutSats,proto3" json:"payout_sats,omitempty"`
+	// Mainchain scriptPubKey the bundle pays, as hex.
+	Dest string `protobuf:"bytes,6,opt,name=dest,proto3" json:"dest,omitempty"`
+	// Sidechain scriptPubKey the coins return to, as hex.
+	Owner         string `protobuf:"bytes,7,opt,name=owner,proto3" json:"owner,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *WithdrawalRequest) Reset() {
+	*x = WithdrawalRequest{}
+	mi := &file_inquisition_v1_inquisition_proto_msgTypes[26]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *WithdrawalRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*WithdrawalRequest) ProtoMessage() {}
+
+func (x *WithdrawalRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_inquisition_v1_inquisition_proto_msgTypes[26]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use WithdrawalRequest.ProtoReflect.Descriptor instead.
+func (*WithdrawalRequest) Descriptor() ([]byte, []int) {
+	return file_inquisition_v1_inquisition_proto_rawDescGZIP(), []int{26}
+}
+
+func (x *WithdrawalRequest) GetTxid() string {
+	if x != nil {
+		return x.Txid
+	}
+	return ""
+}
+
+func (x *WithdrawalRequest) GetVout() uint32 {
+	if x != nil {
+		return x.Vout
+	}
+	return 0
+}
+
+func (x *WithdrawalRequest) GetAmountSats() int64 {
+	if x != nil {
+		return x.AmountSats
+	}
+	return 0
+}
+
+func (x *WithdrawalRequest) GetMainchainFeeSats() int64 {
+	if x != nil {
+		return x.MainchainFeeSats
+	}
+	return 0
+}
+
+func (x *WithdrawalRequest) GetPayoutSats() int64 {
+	if x != nil {
+		return x.PayoutSats
+	}
+	return 0
+}
+
+func (x *WithdrawalRequest) GetDest() string {
+	if x != nil {
+		return x.Dest
+	}
+	return ""
+}
+
+func (x *WithdrawalRequest) GetOwner() string {
+	if x != nil {
+		return x.Owner
+	}
+	return ""
+}
+
+type ListWithdrawalRequestsRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListWithdrawalRequestsRequest) Reset() {
+	*x = ListWithdrawalRequestsRequest{}
+	mi := &file_inquisition_v1_inquisition_proto_msgTypes[27]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListWithdrawalRequestsRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListWithdrawalRequestsRequest) ProtoMessage() {}
+
+func (x *ListWithdrawalRequestsRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_inquisition_v1_inquisition_proto_msgTypes[27]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListWithdrawalRequestsRequest.ProtoReflect.Descriptor instead.
+func (*ListWithdrawalRequestsRequest) Descriptor() ([]byte, []int) {
+	return file_inquisition_v1_inquisition_proto_rawDescGZIP(), []int{27}
+}
+
+type ListWithdrawalRequestsResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Requests      []*WithdrawalRequest   `protobuf:"bytes,1,rep,name=requests,proto3" json:"requests,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListWithdrawalRequestsResponse) Reset() {
+	*x = ListWithdrawalRequestsResponse{}
+	mi := &file_inquisition_v1_inquisition_proto_msgTypes[28]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListWithdrawalRequestsResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListWithdrawalRequestsResponse) ProtoMessage() {}
+
+func (x *ListWithdrawalRequestsResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_inquisition_v1_inquisition_proto_msgTypes[28]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListWithdrawalRequestsResponse.ProtoReflect.Descriptor instead.
+func (*ListWithdrawalRequestsResponse) Descriptor() ([]byte, []int) {
+	return file_inquisition_v1_inquisition_proto_rawDescGZIP(), []int{28}
+}
+
+func (x *ListWithdrawalRequestsResponse) GetRequests() []*WithdrawalRequest {
+	if x != nil {
+		return x.Requests
+	}
+	return nil
+}
+
+type CreateBundleRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// How many of the oldest pending withdrawals to take. 0 means as many as fit.
+	MaxRequests   uint32 `protobuf:"varint,1,opt,name=max_requests,json=maxRequests,proto3" json:"max_requests,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *CreateBundleRequest) Reset() {
+	*x = CreateBundleRequest{}
+	mi := &file_inquisition_v1_inquisition_proto_msgTypes[29]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CreateBundleRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CreateBundleRequest) ProtoMessage() {}
+
+func (x *CreateBundleRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_inquisition_v1_inquisition_proto_msgTypes[29]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CreateBundleRequest.ProtoReflect.Descriptor instead.
+func (*CreateBundleRequest) Descriptor() ([]byte, []int) {
+	return file_inquisition_v1_inquisition_proto_rawDescGZIP(), []int{29}
+}
+
+func (x *CreateBundleRequest) GetMaxRequests() uint32 {
+	if x != nil {
+		return x.MaxRequests
+	}
+	return 0
+}
+
+type CreateBundleResponse struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// What the mainchain votes on, in internal byte order.
+	M6Id string `protobuf:"bytes,1,opt,name=m6id,proto3" json:"m6id,omitempty"`
+	// Raw blinded M6, for the enforcer's BroadcastWithdrawalBundle.
+	BlindedM6        string               `protobuf:"bytes,2,opt,name=blinded_m6,json=blindedM6,proto3" json:"blinded_m6,omitempty"`
+	PayoutSats       int64                `protobuf:"varint,3,opt,name=payout_sats,json=payoutSats,proto3" json:"payout_sats,omitempty"`
+	MainchainFeeSats int64                `protobuf:"varint,4,opt,name=mainchain_fee_sats,json=mainchainFeeSats,proto3" json:"mainchain_fee_sats,omitempty"`
+	Requests         []*WithdrawalRequest `protobuf:"bytes,5,rep,name=requests,proto3" json:"requests,omitempty"`
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
+}
+
+func (x *CreateBundleResponse) Reset() {
+	*x = CreateBundleResponse{}
+	mi := &file_inquisition_v1_inquisition_proto_msgTypes[30]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CreateBundleResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CreateBundleResponse) ProtoMessage() {}
+
+func (x *CreateBundleResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_inquisition_v1_inquisition_proto_msgTypes[30]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CreateBundleResponse.ProtoReflect.Descriptor instead.
+func (*CreateBundleResponse) Descriptor() ([]byte, []int) {
+	return file_inquisition_v1_inquisition_proto_rawDescGZIP(), []int{30}
+}
+
+func (x *CreateBundleResponse) GetM6Id() string {
+	if x != nil {
+		return x.M6Id
+	}
+	return ""
+}
+
+func (x *CreateBundleResponse) GetBlindedM6() string {
+	if x != nil {
+		return x.BlindedM6
+	}
+	return ""
+}
+
+func (x *CreateBundleResponse) GetPayoutSats() int64 {
+	if x != nil {
+		return x.PayoutSats
+	}
+	return 0
+}
+
+func (x *CreateBundleResponse) GetMainchainFeeSats() int64 {
+	if x != nil {
+		return x.MainchainFeeSats
+	}
+	return 0
+}
+
+func (x *CreateBundleResponse) GetRequests() []*WithdrawalRequest {
+	if x != nil {
+		return x.Requests
+	}
+	return nil
+}
+
+// A bundle awaiting a mainchain verdict.
+type PendingBundle struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// What the mainchain votes on, in internal byte order.
+	M6Id      string `protobuf:"bytes,1,opt,name=m6id,proto3" json:"m6id,omitempty"`
+	Txid      string `protobuf:"bytes,2,opt,name=txid,proto3" json:"txid,omitempty"`
+	Vout      uint32 `protobuf:"varint,3,opt,name=vout,proto3" json:"vout,omitempty"`
+	ValueSats int64  `protobuf:"varint,4,opt,name=value_sats,json=valueSats,proto3" json:"value_sats,omitempty"`
+	// Sidechain height of the block that opened it.
+	HeightCreated int32                `protobuf:"varint,5,opt,name=height_created,json=heightCreated,proto3" json:"height_created,omitempty"`
+	Requests      []*WithdrawalRequest `protobuf:"bytes,6,rep,name=requests,proto3" json:"requests,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *PendingBundle) Reset() {
+	*x = PendingBundle{}
+	mi := &file_inquisition_v1_inquisition_proto_msgTypes[31]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *PendingBundle) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*PendingBundle) ProtoMessage() {}
+
+func (x *PendingBundle) ProtoReflect() protoreflect.Message {
+	mi := &file_inquisition_v1_inquisition_proto_msgTypes[31]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use PendingBundle.ProtoReflect.Descriptor instead.
+func (*PendingBundle) Descriptor() ([]byte, []int) {
+	return file_inquisition_v1_inquisition_proto_rawDescGZIP(), []int{31}
+}
+
+func (x *PendingBundle) GetM6Id() string {
+	if x != nil {
+		return x.M6Id
+	}
+	return ""
+}
+
+func (x *PendingBundle) GetTxid() string {
+	if x != nil {
+		return x.Txid
+	}
+	return ""
+}
+
+func (x *PendingBundle) GetVout() uint32 {
+	if x != nil {
+		return x.Vout
+	}
+	return 0
+}
+
+func (x *PendingBundle) GetValueSats() int64 {
+	if x != nil {
+		return x.ValueSats
+	}
+	return 0
+}
+
+func (x *PendingBundle) GetHeightCreated() int32 {
+	if x != nil {
+		return x.HeightCreated
+	}
+	return 0
+}
+
+func (x *PendingBundle) GetRequests() []*WithdrawalRequest {
+	if x != nil {
+		return x.Requests
+	}
+	return nil
+}
+
+type GetPendingWithdrawalBundleRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetPendingWithdrawalBundleRequest) Reset() {
+	*x = GetPendingWithdrawalBundleRequest{}
+	mi := &file_inquisition_v1_inquisition_proto_msgTypes[32]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetPendingWithdrawalBundleRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetPendingWithdrawalBundleRequest) ProtoMessage() {}
+
+func (x *GetPendingWithdrawalBundleRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_inquisition_v1_inquisition_proto_msgTypes[32]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetPendingWithdrawalBundleRequest.ProtoReflect.Descriptor instead.
+func (*GetPendingWithdrawalBundleRequest) Descriptor() ([]byte, []int) {
+	return file_inquisition_v1_inquisition_proto_rawDescGZIP(), []int{32}
+}
+
+type GetPendingWithdrawalBundleResponse struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Absent when nothing is in flight.
+	Bundle        *PendingBundle `protobuf:"bytes,1,opt,name=bundle,proto3,oneof" json:"bundle,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetPendingWithdrawalBundleResponse) Reset() {
+	*x = GetPendingWithdrawalBundleResponse{}
+	mi := &file_inquisition_v1_inquisition_proto_msgTypes[33]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetPendingWithdrawalBundleResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetPendingWithdrawalBundleResponse) ProtoMessage() {}
+
+func (x *GetPendingWithdrawalBundleResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_inquisition_v1_inquisition_proto_msgTypes[33]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetPendingWithdrawalBundleResponse.ProtoReflect.Descriptor instead.
+func (*GetPendingWithdrawalBundleResponse) Descriptor() ([]byte, []int) {
+	return file_inquisition_v1_inquisition_proto_rawDescGZIP(), []int{33}
+}
+
+func (x *GetPendingWithdrawalBundleResponse) GetBundle() *PendingBundle {
+	if x != nil {
+		return x.Bundle
+	}
+	return nil
+}
+
+type GetLatestFailedWithdrawalBundleHeightRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetLatestFailedWithdrawalBundleHeightRequest) Reset() {
+	*x = GetLatestFailedWithdrawalBundleHeightRequest{}
+	mi := &file_inquisition_v1_inquisition_proto_msgTypes[34]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetLatestFailedWithdrawalBundleHeightRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetLatestFailedWithdrawalBundleHeightRequest) ProtoMessage() {}
+
+func (x *GetLatestFailedWithdrawalBundleHeightRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_inquisition_v1_inquisition_proto_msgTypes[34]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetLatestFailedWithdrawalBundleHeightRequest.ProtoReflect.Descriptor instead.
+func (*GetLatestFailedWithdrawalBundleHeightRequest) Descriptor() ([]byte, []int) {
+	return file_inquisition_v1_inquisition_proto_rawDescGZIP(), []int{34}
+}
+
+type GetLatestFailedWithdrawalBundleHeightResponse struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Absent when no failure is within the node's look-back window.
+	Height        *int32 `protobuf:"varint,1,opt,name=height,proto3,oneof" json:"height,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetLatestFailedWithdrawalBundleHeightResponse) Reset() {
+	*x = GetLatestFailedWithdrawalBundleHeightResponse{}
+	mi := &file_inquisition_v1_inquisition_proto_msgTypes[35]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetLatestFailedWithdrawalBundleHeightResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetLatestFailedWithdrawalBundleHeightResponse) ProtoMessage() {}
+
+func (x *GetLatestFailedWithdrawalBundleHeightResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_inquisition_v1_inquisition_proto_msgTypes[35]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetLatestFailedWithdrawalBundleHeightResponse.ProtoReflect.Descriptor instead.
+func (*GetLatestFailedWithdrawalBundleHeightResponse) Descriptor() ([]byte, []int) {
+	return file_inquisition_v1_inquisition_proto_rawDescGZIP(), []int{35}
+}
+
+func (x *GetLatestFailedWithdrawalBundleHeightResponse) GetHeight() int32 {
+	if x != nil && x.Height != nil {
+		return *x.Height
+	}
+	return 0
+}
+
 var File_inquisition_v1_inquisition_proto protoreflect.FileDescriptor
 
 const file_inquisition_v1_inquisition_proto_rawDesc = "" +
@@ -1287,7 +1951,54 @@ const file_inquisition_v1_inquisition_proto_rawDesc = "" +
 	"\x18ListTransactionsResponse\x12?\n" +
 	"\ftransactions\x18\x01 \x03(\v2\x1b.inquisition.v1.TransactionR\ftransactions\"\r\n" +
 	"\vStopRequest\"\x0e\n" +
-	"\fStopResponse2\x83\b\n" +
+	"\fStopResponse\"\xa8\x01\n" +
+	"\x0fWithdrawRequest\x12\x18\n" +
+	"\aaddress\x18\x01 \x01(\tR\aaddress\x12\x1f\n" +
+	"\vamount_sats\x18\x02 \x01(\x03R\n" +
+	"amountSats\x12,\n" +
+	"\x12sidechain_fee_sats\x18\x03 \x01(\x03R\x10sidechainFeeSats\x12,\n" +
+	"\x12mainchain_fee_sats\x18\x04 \x01(\x03R\x10mainchainFeeSats\"&\n" +
+	"\x10WithdrawResponse\x12\x12\n" +
+	"\x04txid\x18\x01 \x01(\tR\x04txid\"\xd5\x01\n" +
+	"\x11WithdrawalRequest\x12\x12\n" +
+	"\x04txid\x18\x01 \x01(\tR\x04txid\x12\x12\n" +
+	"\x04vout\x18\x02 \x01(\rR\x04vout\x12\x1f\n" +
+	"\vamount_sats\x18\x03 \x01(\x03R\n" +
+	"amountSats\x12,\n" +
+	"\x12mainchain_fee_sats\x18\x04 \x01(\x03R\x10mainchainFeeSats\x12\x1f\n" +
+	"\vpayout_sats\x18\x05 \x01(\x03R\n" +
+	"payoutSats\x12\x12\n" +
+	"\x04dest\x18\x06 \x01(\tR\x04dest\x12\x14\n" +
+	"\x05owner\x18\a \x01(\tR\x05owner\"\x1f\n" +
+	"\x1dListWithdrawalRequestsRequest\"_\n" +
+	"\x1eListWithdrawalRequestsResponse\x12=\n" +
+	"\brequests\x18\x01 \x03(\v2!.inquisition.v1.WithdrawalRequestR\brequests\"8\n" +
+	"\x13CreateBundleRequest\x12!\n" +
+	"\fmax_requests\x18\x01 \x01(\rR\vmaxRequests\"\xd7\x01\n" +
+	"\x14CreateBundleResponse\x12\x12\n" +
+	"\x04m6id\x18\x01 \x01(\tR\x04m6id\x12\x1d\n" +
+	"\n" +
+	"blinded_m6\x18\x02 \x01(\tR\tblindedM6\x12\x1f\n" +
+	"\vpayout_sats\x18\x03 \x01(\x03R\n" +
+	"payoutSats\x12,\n" +
+	"\x12mainchain_fee_sats\x18\x04 \x01(\x03R\x10mainchainFeeSats\x12=\n" +
+	"\brequests\x18\x05 \x03(\v2!.inquisition.v1.WithdrawalRequestR\brequests\"\xd0\x01\n" +
+	"\rPendingBundle\x12\x12\n" +
+	"\x04m6id\x18\x01 \x01(\tR\x04m6id\x12\x12\n" +
+	"\x04txid\x18\x02 \x01(\tR\x04txid\x12\x12\n" +
+	"\x04vout\x18\x03 \x01(\rR\x04vout\x12\x1d\n" +
+	"\n" +
+	"value_sats\x18\x04 \x01(\x03R\tvalueSats\x12%\n" +
+	"\x0eheight_created\x18\x05 \x01(\x05R\rheightCreated\x12=\n" +
+	"\brequests\x18\x06 \x03(\v2!.inquisition.v1.WithdrawalRequestR\brequests\"#\n" +
+	"!GetPendingWithdrawalBundleRequest\"k\n" +
+	"\"GetPendingWithdrawalBundleResponse\x12:\n" +
+	"\x06bundle\x18\x01 \x01(\v2\x1d.inquisition.v1.PendingBundleH\x00R\x06bundle\x88\x01\x01B\t\n" +
+	"\a_bundle\".\n" +
+	",GetLatestFailedWithdrawalBundleHeightRequest\"W\n" +
+	"-GetLatestFailedWithdrawalBundleHeightResponse\x12\x1b\n" +
+	"\x06height\x18\x01 \x01(\x05H\x00R\x06height\x88\x01\x01B\t\n" +
+	"\a_height2\xd3\f\n" +
 	"\x12InquisitionService\x12\\\n" +
 	"\rGetBlockCount\x12$.inquisition.v1.GetBlockCountRequest\x1a%.inquisition.v1.GetBlockCountResponse\x12h\n" +
 	"\x11GetBlockchainInfo\x12(.inquisition.v1.GetBlockchainInfoRequest\x1a).inquisition.v1.GetBlockchainInfoResponse\x12e\n" +
@@ -1299,7 +2010,12 @@ const file_inquisition_v1_inquisition_proto_rawDesc = "" +
 	"\vEstimateFee\x12\".inquisition.v1.EstimateFeeRequest\x1a#.inquisition.v1.EstimateFeeResponse\x12P\n" +
 	"\tListUtxos\x12 .inquisition.v1.ListUtxosRequest\x1a!.inquisition.v1.ListUtxosResponse\x12e\n" +
 	"\x10ListTransactions\x12'.inquisition.v1.ListTransactionsRequest\x1a(.inquisition.v1.ListTransactionsResponse\x12A\n" +
-	"\x04Stop\x12\x1b.inquisition.v1.StopRequest\x1a\x1c.inquisition.v1.StopResponseB\xda\x01\n" +
+	"\x04Stop\x12\x1b.inquisition.v1.StopRequest\x1a\x1c.inquisition.v1.StopResponse\x12M\n" +
+	"\bWithdraw\x12\x1f.inquisition.v1.WithdrawRequest\x1a .inquisition.v1.WithdrawResponse\x12w\n" +
+	"\x16ListWithdrawalRequests\x12-.inquisition.v1.ListWithdrawalRequestsRequest\x1a..inquisition.v1.ListWithdrawalRequestsResponse\x12Y\n" +
+	"\fCreateBundle\x12#.inquisition.v1.CreateBundleRequest\x1a$.inquisition.v1.CreateBundleResponse\x12\x83\x01\n" +
+	"\x1aGetPendingWithdrawalBundle\x121.inquisition.v1.GetPendingWithdrawalBundleRequest\x1a2.inquisition.v1.GetPendingWithdrawalBundleResponse\x12\xa4\x01\n" +
+	"%GetLatestFailedWithdrawalBundleHeight\x12<.inquisition.v1.GetLatestFailedWithdrawalBundleHeightRequest\x1a=.inquisition.v1.GetLatestFailedWithdrawalBundleHeightResponseB\xda\x01\n" +
 	"\x12com.inquisition.v1B\x10InquisitionProtoP\x01ZYgithub.com/LayerTwo-Labs/sidesail/sidechain-orchestrator/gen/inquisition/v1;inquisitionv1\xa2\x02\x03IXX\xaa\x02\x0eInquisition.V1\xca\x02\x0eInquisition\\V1\xe2\x02\x1aInquisition\\V1\\GPBMetadata\xea\x02\x0fInquisition::V1b\x06proto3"
 
 var (
@@ -1314,63 +2030,89 @@ func file_inquisition_v1_inquisition_proto_rawDescGZIP() []byte {
 	return file_inquisition_v1_inquisition_proto_rawDescData
 }
 
-var file_inquisition_v1_inquisition_proto_msgTypes = make([]protoimpl.MessageInfo, 24)
+var file_inquisition_v1_inquisition_proto_msgTypes = make([]protoimpl.MessageInfo, 36)
 var file_inquisition_v1_inquisition_proto_goTypes = []any{
-	(*GetBlockCountRequest)(nil),      // 0: inquisition.v1.GetBlockCountRequest
-	(*GetBlockCountResponse)(nil),     // 1: inquisition.v1.GetBlockCountResponse
-	(*GetBlockchainInfoRequest)(nil),  // 2: inquisition.v1.GetBlockchainInfoRequest
-	(*GetBlockchainInfoResponse)(nil), // 3: inquisition.v1.GetBlockchainInfoResponse
-	(*GetSidechainInfoRequest)(nil),   // 4: inquisition.v1.GetSidechainInfoRequest
-	(*GetSidechainInfoResponse)(nil),  // 5: inquisition.v1.GetSidechainInfoResponse
-	(*GetMainchainTipRequest)(nil),    // 6: inquisition.v1.GetMainchainTipRequest
-	(*GetMainchainTipResponse)(nil),   // 7: inquisition.v1.GetMainchainTipResponse
-	(*GetBmmCommitmentRequest)(nil),   // 8: inquisition.v1.GetBmmCommitmentRequest
-	(*GetBmmCommitmentResponse)(nil),  // 9: inquisition.v1.GetBmmCommitmentResponse
-	(*GetNewAddressRequest)(nil),      // 10: inquisition.v1.GetNewAddressRequest
-	(*GetNewAddressResponse)(nil),     // 11: inquisition.v1.GetNewAddressResponse
-	(*SendRequest)(nil),               // 12: inquisition.v1.SendRequest
-	(*SendResponse)(nil),              // 13: inquisition.v1.SendResponse
-	(*EstimateFeeRequest)(nil),        // 14: inquisition.v1.EstimateFeeRequest
-	(*EstimateFeeResponse)(nil),       // 15: inquisition.v1.EstimateFeeResponse
-	(*ListUtxosRequest)(nil),          // 16: inquisition.v1.ListUtxosRequest
-	(*Utxo)(nil),                      // 17: inquisition.v1.Utxo
-	(*ListUtxosResponse)(nil),         // 18: inquisition.v1.ListUtxosResponse
-	(*ListTransactionsRequest)(nil),   // 19: inquisition.v1.ListTransactionsRequest
-	(*Transaction)(nil),               // 20: inquisition.v1.Transaction
-	(*ListTransactionsResponse)(nil),  // 21: inquisition.v1.ListTransactionsResponse
-	(*StopRequest)(nil),               // 22: inquisition.v1.StopRequest
-	(*StopResponse)(nil),              // 23: inquisition.v1.StopResponse
+	(*GetBlockCountRequest)(nil),                          // 0: inquisition.v1.GetBlockCountRequest
+	(*GetBlockCountResponse)(nil),                         // 1: inquisition.v1.GetBlockCountResponse
+	(*GetBlockchainInfoRequest)(nil),                      // 2: inquisition.v1.GetBlockchainInfoRequest
+	(*GetBlockchainInfoResponse)(nil),                     // 3: inquisition.v1.GetBlockchainInfoResponse
+	(*GetSidechainInfoRequest)(nil),                       // 4: inquisition.v1.GetSidechainInfoRequest
+	(*GetSidechainInfoResponse)(nil),                      // 5: inquisition.v1.GetSidechainInfoResponse
+	(*GetMainchainTipRequest)(nil),                        // 6: inquisition.v1.GetMainchainTipRequest
+	(*GetMainchainTipResponse)(nil),                       // 7: inquisition.v1.GetMainchainTipResponse
+	(*GetBmmCommitmentRequest)(nil),                       // 8: inquisition.v1.GetBmmCommitmentRequest
+	(*GetBmmCommitmentResponse)(nil),                      // 9: inquisition.v1.GetBmmCommitmentResponse
+	(*GetNewAddressRequest)(nil),                          // 10: inquisition.v1.GetNewAddressRequest
+	(*GetNewAddressResponse)(nil),                         // 11: inquisition.v1.GetNewAddressResponse
+	(*SendRequest)(nil),                                   // 12: inquisition.v1.SendRequest
+	(*SendResponse)(nil),                                  // 13: inquisition.v1.SendResponse
+	(*EstimateFeeRequest)(nil),                            // 14: inquisition.v1.EstimateFeeRequest
+	(*EstimateFeeResponse)(nil),                           // 15: inquisition.v1.EstimateFeeResponse
+	(*ListUtxosRequest)(nil),                              // 16: inquisition.v1.ListUtxosRequest
+	(*Utxo)(nil),                                          // 17: inquisition.v1.Utxo
+	(*ListUtxosResponse)(nil),                             // 18: inquisition.v1.ListUtxosResponse
+	(*ListTransactionsRequest)(nil),                       // 19: inquisition.v1.ListTransactionsRequest
+	(*Transaction)(nil),                                   // 20: inquisition.v1.Transaction
+	(*ListTransactionsResponse)(nil),                      // 21: inquisition.v1.ListTransactionsResponse
+	(*StopRequest)(nil),                                   // 22: inquisition.v1.StopRequest
+	(*StopResponse)(nil),                                  // 23: inquisition.v1.StopResponse
+	(*WithdrawRequest)(nil),                               // 24: inquisition.v1.WithdrawRequest
+	(*WithdrawResponse)(nil),                              // 25: inquisition.v1.WithdrawResponse
+	(*WithdrawalRequest)(nil),                             // 26: inquisition.v1.WithdrawalRequest
+	(*ListWithdrawalRequestsRequest)(nil),                 // 27: inquisition.v1.ListWithdrawalRequestsRequest
+	(*ListWithdrawalRequestsResponse)(nil),                // 28: inquisition.v1.ListWithdrawalRequestsResponse
+	(*CreateBundleRequest)(nil),                           // 29: inquisition.v1.CreateBundleRequest
+	(*CreateBundleResponse)(nil),                          // 30: inquisition.v1.CreateBundleResponse
+	(*PendingBundle)(nil),                                 // 31: inquisition.v1.PendingBundle
+	(*GetPendingWithdrawalBundleRequest)(nil),             // 32: inquisition.v1.GetPendingWithdrawalBundleRequest
+	(*GetPendingWithdrawalBundleResponse)(nil),            // 33: inquisition.v1.GetPendingWithdrawalBundleResponse
+	(*GetLatestFailedWithdrawalBundleHeightRequest)(nil),  // 34: inquisition.v1.GetLatestFailedWithdrawalBundleHeightRequest
+	(*GetLatestFailedWithdrawalBundleHeightResponse)(nil), // 35: inquisition.v1.GetLatestFailedWithdrawalBundleHeightResponse
 }
 var file_inquisition_v1_inquisition_proto_depIdxs = []int32{
 	17, // 0: inquisition.v1.ListUtxosResponse.utxos:type_name -> inquisition.v1.Utxo
 	20, // 1: inquisition.v1.ListTransactionsResponse.transactions:type_name -> inquisition.v1.Transaction
-	0,  // 2: inquisition.v1.InquisitionService.GetBlockCount:input_type -> inquisition.v1.GetBlockCountRequest
-	2,  // 3: inquisition.v1.InquisitionService.GetBlockchainInfo:input_type -> inquisition.v1.GetBlockchainInfoRequest
-	4,  // 4: inquisition.v1.InquisitionService.GetSidechainInfo:input_type -> inquisition.v1.GetSidechainInfoRequest
-	6,  // 5: inquisition.v1.InquisitionService.GetMainchainTip:input_type -> inquisition.v1.GetMainchainTipRequest
-	8,  // 6: inquisition.v1.InquisitionService.GetBmmCommitment:input_type -> inquisition.v1.GetBmmCommitmentRequest
-	10, // 7: inquisition.v1.InquisitionService.GetNewAddress:input_type -> inquisition.v1.GetNewAddressRequest
-	12, // 8: inquisition.v1.InquisitionService.Send:input_type -> inquisition.v1.SendRequest
-	14, // 9: inquisition.v1.InquisitionService.EstimateFee:input_type -> inquisition.v1.EstimateFeeRequest
-	16, // 10: inquisition.v1.InquisitionService.ListUtxos:input_type -> inquisition.v1.ListUtxosRequest
-	19, // 11: inquisition.v1.InquisitionService.ListTransactions:input_type -> inquisition.v1.ListTransactionsRequest
-	22, // 12: inquisition.v1.InquisitionService.Stop:input_type -> inquisition.v1.StopRequest
-	1,  // 13: inquisition.v1.InquisitionService.GetBlockCount:output_type -> inquisition.v1.GetBlockCountResponse
-	3,  // 14: inquisition.v1.InquisitionService.GetBlockchainInfo:output_type -> inquisition.v1.GetBlockchainInfoResponse
-	5,  // 15: inquisition.v1.InquisitionService.GetSidechainInfo:output_type -> inquisition.v1.GetSidechainInfoResponse
-	7,  // 16: inquisition.v1.InquisitionService.GetMainchainTip:output_type -> inquisition.v1.GetMainchainTipResponse
-	9,  // 17: inquisition.v1.InquisitionService.GetBmmCommitment:output_type -> inquisition.v1.GetBmmCommitmentResponse
-	11, // 18: inquisition.v1.InquisitionService.GetNewAddress:output_type -> inquisition.v1.GetNewAddressResponse
-	13, // 19: inquisition.v1.InquisitionService.Send:output_type -> inquisition.v1.SendResponse
-	15, // 20: inquisition.v1.InquisitionService.EstimateFee:output_type -> inquisition.v1.EstimateFeeResponse
-	18, // 21: inquisition.v1.InquisitionService.ListUtxos:output_type -> inquisition.v1.ListUtxosResponse
-	21, // 22: inquisition.v1.InquisitionService.ListTransactions:output_type -> inquisition.v1.ListTransactionsResponse
-	23, // 23: inquisition.v1.InquisitionService.Stop:output_type -> inquisition.v1.StopResponse
-	13, // [13:24] is the sub-list for method output_type
-	2,  // [2:13] is the sub-list for method input_type
-	2,  // [2:2] is the sub-list for extension type_name
-	2,  // [2:2] is the sub-list for extension extendee
-	0,  // [0:2] is the sub-list for field type_name
+	26, // 2: inquisition.v1.ListWithdrawalRequestsResponse.requests:type_name -> inquisition.v1.WithdrawalRequest
+	26, // 3: inquisition.v1.CreateBundleResponse.requests:type_name -> inquisition.v1.WithdrawalRequest
+	26, // 4: inquisition.v1.PendingBundle.requests:type_name -> inquisition.v1.WithdrawalRequest
+	31, // 5: inquisition.v1.GetPendingWithdrawalBundleResponse.bundle:type_name -> inquisition.v1.PendingBundle
+	0,  // 6: inquisition.v1.InquisitionService.GetBlockCount:input_type -> inquisition.v1.GetBlockCountRequest
+	2,  // 7: inquisition.v1.InquisitionService.GetBlockchainInfo:input_type -> inquisition.v1.GetBlockchainInfoRequest
+	4,  // 8: inquisition.v1.InquisitionService.GetSidechainInfo:input_type -> inquisition.v1.GetSidechainInfoRequest
+	6,  // 9: inquisition.v1.InquisitionService.GetMainchainTip:input_type -> inquisition.v1.GetMainchainTipRequest
+	8,  // 10: inquisition.v1.InquisitionService.GetBmmCommitment:input_type -> inquisition.v1.GetBmmCommitmentRequest
+	10, // 11: inquisition.v1.InquisitionService.GetNewAddress:input_type -> inquisition.v1.GetNewAddressRequest
+	12, // 12: inquisition.v1.InquisitionService.Send:input_type -> inquisition.v1.SendRequest
+	14, // 13: inquisition.v1.InquisitionService.EstimateFee:input_type -> inquisition.v1.EstimateFeeRequest
+	16, // 14: inquisition.v1.InquisitionService.ListUtxos:input_type -> inquisition.v1.ListUtxosRequest
+	19, // 15: inquisition.v1.InquisitionService.ListTransactions:input_type -> inquisition.v1.ListTransactionsRequest
+	22, // 16: inquisition.v1.InquisitionService.Stop:input_type -> inquisition.v1.StopRequest
+	24, // 17: inquisition.v1.InquisitionService.Withdraw:input_type -> inquisition.v1.WithdrawRequest
+	27, // 18: inquisition.v1.InquisitionService.ListWithdrawalRequests:input_type -> inquisition.v1.ListWithdrawalRequestsRequest
+	29, // 19: inquisition.v1.InquisitionService.CreateBundle:input_type -> inquisition.v1.CreateBundleRequest
+	32, // 20: inquisition.v1.InquisitionService.GetPendingWithdrawalBundle:input_type -> inquisition.v1.GetPendingWithdrawalBundleRequest
+	34, // 21: inquisition.v1.InquisitionService.GetLatestFailedWithdrawalBundleHeight:input_type -> inquisition.v1.GetLatestFailedWithdrawalBundleHeightRequest
+	1,  // 22: inquisition.v1.InquisitionService.GetBlockCount:output_type -> inquisition.v1.GetBlockCountResponse
+	3,  // 23: inquisition.v1.InquisitionService.GetBlockchainInfo:output_type -> inquisition.v1.GetBlockchainInfoResponse
+	5,  // 24: inquisition.v1.InquisitionService.GetSidechainInfo:output_type -> inquisition.v1.GetSidechainInfoResponse
+	7,  // 25: inquisition.v1.InquisitionService.GetMainchainTip:output_type -> inquisition.v1.GetMainchainTipResponse
+	9,  // 26: inquisition.v1.InquisitionService.GetBmmCommitment:output_type -> inquisition.v1.GetBmmCommitmentResponse
+	11, // 27: inquisition.v1.InquisitionService.GetNewAddress:output_type -> inquisition.v1.GetNewAddressResponse
+	13, // 28: inquisition.v1.InquisitionService.Send:output_type -> inquisition.v1.SendResponse
+	15, // 29: inquisition.v1.InquisitionService.EstimateFee:output_type -> inquisition.v1.EstimateFeeResponse
+	18, // 30: inquisition.v1.InquisitionService.ListUtxos:output_type -> inquisition.v1.ListUtxosResponse
+	21, // 31: inquisition.v1.InquisitionService.ListTransactions:output_type -> inquisition.v1.ListTransactionsResponse
+	23, // 32: inquisition.v1.InquisitionService.Stop:output_type -> inquisition.v1.StopResponse
+	25, // 33: inquisition.v1.InquisitionService.Withdraw:output_type -> inquisition.v1.WithdrawResponse
+	28, // 34: inquisition.v1.InquisitionService.ListWithdrawalRequests:output_type -> inquisition.v1.ListWithdrawalRequestsResponse
+	30, // 35: inquisition.v1.InquisitionService.CreateBundle:output_type -> inquisition.v1.CreateBundleResponse
+	33, // 36: inquisition.v1.InquisitionService.GetPendingWithdrawalBundle:output_type -> inquisition.v1.GetPendingWithdrawalBundleResponse
+	35, // 37: inquisition.v1.InquisitionService.GetLatestFailedWithdrawalBundleHeight:output_type -> inquisition.v1.GetLatestFailedWithdrawalBundleHeightResponse
+	22, // [22:38] is the sub-list for method output_type
+	6,  // [6:22] is the sub-list for method input_type
+	6,  // [6:6] is the sub-list for extension type_name
+	6,  // [6:6] is the sub-list for extension extendee
+	0,  // [0:6] is the sub-list for field type_name
 }
 
 func init() { file_inquisition_v1_inquisition_proto_init() }
@@ -1378,13 +2120,15 @@ func file_inquisition_v1_inquisition_proto_init() {
 	if File_inquisition_v1_inquisition_proto != nil {
 		return
 	}
+	file_inquisition_v1_inquisition_proto_msgTypes[33].OneofWrappers = []any{}
+	file_inquisition_v1_inquisition_proto_msgTypes[35].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_inquisition_v1_inquisition_proto_rawDesc), len(file_inquisition_v1_inquisition_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   24,
+			NumMessages:   36,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

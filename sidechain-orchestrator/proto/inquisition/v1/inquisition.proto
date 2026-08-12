@@ -37,6 +37,24 @@ service InquisitionService {
 
   // Stop the node.
   rpc Stop(StopRequest) returns (StopResponse);
+
+  // Peg out. The coins are held, not destroyed: they stay yours until the
+  // mainchain pays out the bundle carrying this, and return if it never does.
+  rpc Withdraw(WithdrawRequest) returns (WithdrawResponse);
+
+  // Withdrawals waiting to be bundled, oldest first.
+  rpc ListWithdrawalRequests(ListWithdrawalRequestsRequest) returns (ListWithdrawalRequestsResponse);
+
+  // Sweep the oldest pending withdrawals into a bundle for the next block, and
+  // return the blinded M6 to hand to the enforcer.
+  rpc CreateBundle(CreateBundleRequest) returns (CreateBundleResponse);
+
+  // The bundle awaiting a mainchain verdict, if any.
+  rpc GetPendingWithdrawalBundle(GetPendingWithdrawalBundleRequest) returns (GetPendingWithdrawalBundleResponse);
+
+  // Height of the most recent block that handed a failed bundle back.
+  rpc GetLatestFailedWithdrawalBundleHeight(GetLatestFailedWithdrawalBundleHeightRequest)
+      returns (GetLatestFailedWithdrawalBundleHeightResponse);
 }
 
 message GetBlockCountRequest {}
@@ -141,3 +159,79 @@ message ListTransactionsResponse {
 message StopRequest {}
 
 message StopResponse {}
+
+message WithdrawRequest {
+  // Mainchain address to pay.
+  string address = 1;
+  // What the mainchain should pay out.
+  int64 amount_sats = 2;
+  // Fee for the sidechain transaction that registers the request.
+  int64 sidechain_fee_sats = 3;
+  // Left to mainchain miners by the bundle. Paid out of the encumbered total.
+  int64 mainchain_fee_sats = 4;
+}
+
+message WithdrawResponse {
+  string txid = 1;
+}
+
+// One withdrawal waiting to be bundled.
+message WithdrawalRequest {
+  string txid = 1;
+  uint32 vout = 2;
+  // Encumbered total: payout plus the mainchain fee.
+  int64 amount_sats = 3;
+  int64 mainchain_fee_sats = 4;
+  int64 payout_sats = 5;
+  // Mainchain scriptPubKey the bundle pays, as hex.
+  string dest = 6;
+  // Sidechain scriptPubKey the coins return to, as hex.
+  string owner = 7;
+}
+
+message ListWithdrawalRequestsRequest {}
+
+message ListWithdrawalRequestsResponse {
+  repeated WithdrawalRequest requests = 1;
+}
+
+message CreateBundleRequest {
+  // How many of the oldest pending withdrawals to take. 0 means as many as fit.
+  uint32 max_requests = 1;
+}
+
+message CreateBundleResponse {
+  // What the mainchain votes on, in internal byte order.
+  string m6id = 1;
+  // Raw blinded M6, for the enforcer's BroadcastWithdrawalBundle.
+  string blinded_m6 = 2;
+  int64 payout_sats = 3;
+  int64 mainchain_fee_sats = 4;
+  repeated WithdrawalRequest requests = 5;
+}
+
+// A bundle awaiting a mainchain verdict.
+message PendingBundle {
+  // What the mainchain votes on, in internal byte order.
+  string m6id = 1;
+  string txid = 2;
+  uint32 vout = 3;
+  int64 value_sats = 4;
+  // Sidechain height of the block that opened it.
+  int32 height_created = 5;
+  repeated WithdrawalRequest requests = 6;
+}
+
+message GetPendingWithdrawalBundleRequest {}
+
+message GetPendingWithdrawalBundleResponse {
+  // Absent when nothing is in flight.
+  optional PendingBundle bundle = 1;
+}
+
+message GetLatestFailedWithdrawalBundleHeightRequest {}
+
+message GetLatestFailedWithdrawalBundleHeightResponse {
+  // Absent when no failure is within the node's look-back window.
+  optional int32 height = 1;
+}

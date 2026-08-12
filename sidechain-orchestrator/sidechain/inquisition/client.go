@@ -186,6 +186,87 @@ func (c *Client) SendToAddress(ctx context.Context, address string, amountSats i
 		[]any{address, amountBTC, "", "", subtractFeeFromAmount})
 }
 
+// PendingWithdrawal is one withdrawal waiting to be bundled.
+type PendingWithdrawal struct {
+	Txid             string `json:"txid"`
+	Vout             uint32 `json:"vout"`
+	AmountSats       int64  `json:"amount_sats"`
+	MainchainFeeSats int64  `json:"mainchain_fee_sats"`
+	PayoutSats       int64  `json:"payout_sats"`
+	Dest             string `json:"dest"`
+	Owner            string `json:"owner"`
+}
+
+// Bundle is a sweep of pending withdrawals, ready for the enforcer.
+type Bundle struct {
+	M6id             string              `json:"m6id"`
+	BlindedM6        string              `json:"blinded_m6"`
+	PayoutSats       int64               `json:"payout_sats"`
+	MainchainFeeSats int64               `json:"mainchain_fee_sats"`
+	Requests         []PendingWithdrawal `json:"requests"`
+}
+
+// PendingBundle is a bundle awaiting a mainchain verdict.
+type PendingBundle struct {
+	M6id          string              `json:"m6id"`
+	Txid          string              `json:"txid"`
+	Vout          uint32              `json:"vout"`
+	ValueSats     int64               `json:"value_sats"`
+	HeightCreated int32               `json:"height_created"`
+	Requests      []PendingWithdrawal `json:"requests"`
+}
+
+// Withdraw registers a peg-out. The coins are encumbered rather than burnt, so
+// they come back untouched if the bundle carrying them never pays out.
+func (c *Client) Withdraw(ctx context.Context, address string, amountSats, sidechainFeeSats, mainchainFeeSats int64) (string, error) {
+	return unmarshalWallet[string](c, ctx, "withdraw",
+		[]any{address, amountSats, sidechainFeeSats, mainchainFeeSats})
+}
+
+func (c *Client) ListWithdrawalRequests(ctx context.Context) ([]PendingWithdrawal, error) {
+	return unmarshal[[]PendingWithdrawal](c, ctx, "list_withdrawal_requests", nil)
+}
+
+func (c *Client) CreateBundle(ctx context.Context, maxRequests uint32) (Bundle, error) {
+	var params []any
+	if maxRequests > 0 {
+		params = []any{maxRequests}
+	}
+	return unmarshal[Bundle](c, ctx, "create_bundle", params)
+}
+
+// PendingWithdrawalBundle returns nil when nothing is in flight.
+func (c *Client) PendingWithdrawalBundle(ctx context.Context) (*PendingBundle, error) {
+	return unmarshal[*PendingBundle](c, ctx, "pending_withdrawal_bundle", nil)
+}
+
+// LatestFailedWithdrawalBundleHeight returns nil when no failure is within the
+// node's look-back window.
+func (c *Client) LatestFailedWithdrawalBundleHeight(ctx context.Context) (*int32, error) {
+	return unmarshal[*int32](c, ctx, "latest_failed_withdrawal_bundle_height", nil)
+}
+
+// GetPendingWithdrawalBundle satisfies the generic sidechain proxy, which wants
+// the bundle unshaped. The typed PendingWithdrawalBundle is what the handler
+// uses.
+func (c *Client) GetPendingWithdrawalBundle(ctx context.Context) (json.RawMessage, error) {
+	return c.call(ctx, "pending_withdrawal_bundle", nil)
+}
+
+// GetLatestFailedWithdrawalBundleHeight satisfies the generic sidechain proxy.
+// It cannot express "no failure", so it reports 0; callers that need the
+// difference use LatestFailedWithdrawalBundleHeight.
+func (c *Client) GetLatestFailedWithdrawalBundleHeight(ctx context.Context) (int64, error) {
+	height, err := c.LatestFailedWithdrawalBundleHeight(ctx)
+	if err != nil {
+		return 0, err
+	}
+	if height == nil {
+		return 0, nil
+	}
+	return int64(*height), nil
+}
+
 // Transfer sends amountSats to address. Core sets the fee from its own
 // estimator, so feeSats is ignored rather than applied as something it is not.
 func (c *Client) Transfer(ctx context.Context, address string, amountSats, _ int64) (string, error) {
@@ -285,23 +366,6 @@ func (c *Client) GetBmmCommitment(ctx context.Context, mainchainBlockHash string
 // blind merge mined, which needs a mainchain transaction this node cannot make.
 func (c *Client) Mine(context.Context, int64) (json.RawMessage, error) {
 	return nil, fmt.Errorf("inquisition blocks are blind merge mined: use the BMM service")
-}
-
-// ---------------------------------------------------------------------------
-// Withdrawals — not yet wired into consensus. Reporting "none" would be
-// indistinguishable from a working chain with nothing pending.
-// ---------------------------------------------------------------------------
-
-func (c *Client) Withdraw(context.Context, string, int64, int64, int64) (string, error) {
-	return "", errWithdrawalsUnwired
-}
-
-func (c *Client) GetPendingWithdrawalBundle(context.Context) (json.RawMessage, error) {
-	return nil, errWithdrawalsUnwired
-}
-
-func (c *Client) GetLatestFailedWithdrawalBundleHeight(context.Context) (int64, error) {
-	return 0, errWithdrawalsUnwired
 }
 
 var errWithdrawalsUnwired = fmt.Errorf("inquisition withdrawals are not wired into consensus yet")

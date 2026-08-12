@@ -115,6 +115,88 @@ func (h *Handler) Send(ctx context.Context, req *connect.Request[pb.SendRequest]
 	return connect.NewResponse(&pb.SendResponse{Txid: txid}), nil
 }
 
+func requestsToProto(requests []PendingWithdrawal) []*pb.WithdrawalRequest {
+	out := make([]*pb.WithdrawalRequest, 0, len(requests))
+	for _, r := range requests {
+		out = append(out, &pb.WithdrawalRequest{
+			Txid:             r.Txid,
+			Vout:             r.Vout,
+			AmountSats:       r.AmountSats,
+			MainchainFeeSats: r.MainchainFeeSats,
+			PayoutSats:       r.PayoutSats,
+			Dest:             r.Dest,
+			Owner:            r.Owner,
+		})
+	}
+	return out
+}
+
+func (h *Handler) Withdraw(ctx context.Context, req *connect.Request[pb.WithdrawRequest]) (*connect.Response[pb.WithdrawResponse], error) {
+	txid, err := h.client.Withdraw(ctx, req.Msg.Address, req.Msg.AmountSats,
+		req.Msg.SidechainFeeSats, req.Msg.MainchainFeeSats)
+	if err != nil {
+		return nil, err
+	}
+	return connect.NewResponse(&pb.WithdrawResponse{Txid: txid}), nil
+}
+
+func (h *Handler) ListWithdrawalRequests(ctx context.Context, _ *connect.Request[pb.ListWithdrawalRequestsRequest]) (*connect.Response[pb.ListWithdrawalRequestsResponse], error) {
+	requests, err := h.client.ListWithdrawalRequests(ctx)
+	if err != nil {
+		return nil, err
+	}
+	return connect.NewResponse(&pb.ListWithdrawalRequestsResponse{Requests: requestsToProto(requests)}), nil
+}
+
+func (h *Handler) CreateBundle(ctx context.Context, req *connect.Request[pb.CreateBundleRequest]) (*connect.Response[pb.CreateBundleResponse], error) {
+	bundle, err := h.client.CreateBundle(ctx, req.Msg.MaxRequests)
+	if err != nil {
+		return nil, err
+	}
+	return connect.NewResponse(&pb.CreateBundleResponse{
+		M6Id:             bundle.M6id,
+		BlindedM6:        bundle.BlindedM6,
+		PayoutSats:       bundle.PayoutSats,
+		MainchainFeeSats: bundle.MainchainFeeSats,
+		Requests:         requestsToProto(bundle.Requests),
+	}), nil
+}
+
+func (h *Handler) GetPendingWithdrawalBundle(ctx context.Context, _ *connect.Request[pb.GetPendingWithdrawalBundleRequest]) (*connect.Response[pb.GetPendingWithdrawalBundleResponse], error) {
+	bundle, err := h.client.PendingWithdrawalBundle(ctx)
+	if err != nil {
+		return nil, err
+	}
+	// Absent is a normal answer, not an error: most of the time nothing is in
+	// flight, and the flag is what tells them apart from a zero-valued bundle.
+	if bundle == nil {
+		return connect.NewResponse(&pb.GetPendingWithdrawalBundleResponse{}), nil
+	}
+	return connect.NewResponse(&pb.GetPendingWithdrawalBundleResponse{
+		Bundle: &pb.PendingBundle{
+			M6Id:          bundle.M6id,
+			Txid:          bundle.Txid,
+			Vout:          bundle.Vout,
+			ValueSats:     bundle.ValueSats,
+			HeightCreated: bundle.HeightCreated,
+			Requests:      requestsToProto(bundle.Requests),
+		},
+	}), nil
+}
+
+func (h *Handler) GetLatestFailedWithdrawalBundleHeight(ctx context.Context, _ *connect.Request[pb.GetLatestFailedWithdrawalBundleHeightRequest]) (*connect.Response[pb.GetLatestFailedWithdrawalBundleHeightResponse], error) {
+	height, err := h.client.LatestFailedWithdrawalBundleHeight(ctx)
+	if err != nil {
+		return nil, err
+	}
+	if height == nil {
+		return connect.NewResponse(&pb.GetLatestFailedWithdrawalBundleHeightResponse{}), nil
+	}
+	return connect.NewResponse(&pb.GetLatestFailedWithdrawalBundleHeightResponse{
+		Height: height,
+	}), nil
+}
+
 func (h *Handler) EstimateFee(ctx context.Context, _ *connect.Request[pb.EstimateFeeRequest]) (*connect.Response[pb.EstimateFeeResponse], error) {
 	feeRate, err := h.client.EstimateSmartFee(ctx)
 	if err != nil {

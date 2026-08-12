@@ -206,23 +206,72 @@ class InquisitionLive extends InquisitionRPC {
     );
   }
 
-  // The withdrawal lifecycle is not yet wired into consensus. Reporting "none"
-  // would be indistinguishable from a working chain with nothing pending, so
-  // these fail loudly instead.
-
   @override
   Future<PendingWithdrawalBundle?> getPendingWithdrawalBundle() async {
-    throw UnsupportedError('withdrawals are not wired into consensus yet');
+    final resp = await _client.getPendingWithdrawalBundle(pb.GetPendingWithdrawalBundleRequest());
+    // Nothing in flight is the normal case, and absence is what tells it apart
+    // from a bundle whose fields happen to be zero.
+    if (!resp.hasBundle()) {
+      return null;
+    }
+    final bundle = resp.bundle;
+
+    return PendingWithdrawalBundle(
+      heightCreated: bundle.heightCreated,
+      tx: BitcoinTransaction(
+        txid: bundle.txid,
+        hash: bundle.m6id,
+        version: 0,
+        locktime: 0,
+        inputs: const [],
+        outputs: const [],
+      ),
+      spendUtxos: bundle.requests
+          .map(
+            (r) => SpendUtxo(
+              outPoint: PWBOutPoint(
+                type: OutPointType.regular,
+                regular: RegularOutPoint(txid: r.txid, vout: r.vout),
+              ),
+              output: PWBOutput(
+                address: r.owner,
+                content: OutputContent(
+                  type: OutputContentType.withdrawal,
+                  withdrawal: WithdrawalOutput(
+                    valueSats: r.payoutSats.toInt(),
+                    mainFeeSats: r.mainchainFeeSats.toInt(),
+                    mainAddress: r.dest,
+                  ),
+                ),
+              ),
+            ),
+          )
+          .toList(),
+    );
   }
 
   @override
   Future<int?> getLatestFailedWithdrawalBundleHeight() async {
-    throw UnsupportedError('withdrawals are not wired into consensus yet');
+    final resp = await _client.getLatestFailedWithdrawalBundleHeight(
+      pb.GetLatestFailedWithdrawalBundleHeightRequest(),
+    );
+    return resp.hasHeight() ? resp.height : null;
   }
 
+  /// Peg out. The coins are held rather than destroyed: they stay yours until
+  /// the mainchain pays out the bundle carrying this, and come back if it does
+  /// not.
   @override
   Future<String> withdraw(String address, int amountSats, int sidechainFeeSats, int mainchainFeeSats) async {
-    throw UnsupportedError('withdrawals are not wired into consensus yet');
+    final resp = await _client.withdraw(
+      pb.WithdrawRequest(
+        address: address,
+        amountSats: Int64(amountSats),
+        sidechainFeeSats: Int64(sidechainFeeSats),
+        mainchainFeeSats: Int64(mainchainFeeSats),
+      ),
+    );
+    return resp.txid;
   }
 
   @override

@@ -207,4 +207,96 @@ extension type InquisitionServiceClient (connect.Transport _transport) {
       onTrailer: onTrailer,
     );
   }
+
+  /// Peg out. The coins are held, not destroyed: they stay yours until the
+  /// mainchain pays out the bundle carrying this, and return if it never does.
+  Future<inquisitionv1inquisition.WithdrawResponse> withdraw(
+    inquisitionv1inquisition.WithdrawRequest input, {
+    connect.Headers? headers,
+    connect.AbortSignal? signal,
+    Function(connect.Headers)? onHeader,
+    Function(connect.Headers)? onTrailer,
+  }) {
+    return connect.Client(_transport).unary(
+      specs.InquisitionService.withdraw,
+      input,
+      signal: signal,
+      headers: headers,
+      onHeader: onHeader,
+      onTrailer: onTrailer,
+    );
+  }
+
+  /// Withdrawals waiting to be bundled, oldest first.
+  Future<inquisitionv1inquisition.ListWithdrawalRequestsResponse> listWithdrawalRequests(
+    inquisitionv1inquisition.ListWithdrawalRequestsRequest input, {
+    connect.Headers? headers,
+    connect.AbortSignal? signal,
+    Function(connect.Headers)? onHeader,
+    Function(connect.Headers)? onTrailer,
+  }) {
+    return connect.Client(_transport).unary(
+      specs.InquisitionService.listWithdrawalRequests,
+      input,
+      signal: signal,
+      headers: headers,
+      onHeader: onHeader,
+      onTrailer: onTrailer,
+    );
+  }
+
+  /// Sweep the oldest pending withdrawals into a bundle for the next block, and
+  /// return the blinded M6 to hand to the enforcer.
+  Future<inquisitionv1inquisition.CreateBundleResponse> createBundle(
+    inquisitionv1inquisition.CreateBundleRequest input, {
+    connect.Headers? headers,
+    connect.AbortSignal? signal,
+    Function(connect.Headers)? onHeader,
+    Function(connect.Headers)? onTrailer,
+  }) {
+    return connect.Client(_transport).unary(
+      specs.InquisitionService.createBundle,
+      input,
+      signal: signal,
+      headers: headers,
+      onHeader: onHeader,
+      onTrailer: onTrailer,
+    );
+  }
+
+  /// The bundle awaiting a mainchain verdict, if any.
+  Future<inquisitionv1inquisition.GetPendingWithdrawalBundleResponse> getPendingWithdrawalBundle(
+    inquisitionv1inquisition.GetPendingWithdrawalBundleRequest input, {
+    connect.Headers? headers,
+    connect.AbortSignal? signal,
+    Function(connect.Headers)? onHeader,
+    Function(connect.Headers)? onTrailer,
+  }) {
+    return connect.Client(_transport).unary(
+      specs.InquisitionService.getPendingWithdrawalBundle,
+      input,
+      signal: signal,
+      headers: headers,
+      onHeader: onHeader,
+      onTrailer: onTrailer,
+    );
+  }
+
+  /// Height of the most recent block that handed a failed bundle back.
+  Future<inquisitionv1inquisition.GetLatestFailedWithdrawalBundleHeightResponse> getLatestFailedWithdrawalBundleHeight(
+    inquisitionv1inquisition.GetLatestFailedWithdrawalBundleHeightRequest input, {
+    connect.Headers? headers,
+    connect.AbortSignal? signal,
+    Function(connect.Headers)? onHeader,
+    Function(connect.Headers)? onTrailer,
+  }) {
+    return connect.Client(_transport).unary(
+      specs.InquisitionService.getLatestFailedWithdrawalBundleHeight,
+      input,
+      signal: signal,
+      headers: headers,
+      onHeader: onHeader,
+      onTrailer: onTrailer,
+    );
+  }
 }

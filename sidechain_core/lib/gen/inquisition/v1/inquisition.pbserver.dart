@@ -32,6 +32,11 @@ abstract class InquisitionServiceBase extends $pb.GeneratedService {
   $async.Future<$5.ListUtxosResponse> listUtxos($pb.ServerContext ctx, $5.ListUtxosRequest request);
   $async.Future<$5.ListTransactionsResponse> listTransactions($pb.ServerContext ctx, $5.ListTransactionsRequest request);
   $async.Future<$5.StopResponse> stop($pb.ServerContext ctx, $5.StopRequest request);
+  $async.Future<$5.WithdrawResponse> withdraw($pb.ServerContext ctx, $5.WithdrawRequest request);
+  $async.Future<$5.ListWithdrawalRequestsResponse> listWithdrawalRequests($pb.ServerContext ctx, $5.ListWithdrawalRequestsRequest request);
+  $async.Future<$5.CreateBundleResponse> createBundle($pb.ServerContext ctx, $5.CreateBundleRequest request);
+  $async.Future<$5.GetPendingWithdrawalBundleResponse> getPendingWithdrawalBundle($pb.ServerContext ctx, $5.GetPendingWithdrawalBundleRequest request);
+  $async.Future<$5.GetLatestFailedWithdrawalBundleHeightResponse> getLatestFailedWithdrawalBundleHeight($pb.ServerContext ctx, $5.GetLatestFailedWithdrawalBundleHeightRequest request);
 
   $pb.GeneratedMessage createRequest($core.String methodName) {
     switch (methodName) {
@@ -46,6 +51,11 @@ abstract class InquisitionServiceBase extends $pb.GeneratedService {
       case 'ListUtxos': return $5.ListUtxosRequest();
       case 'ListTransactions': return $5.ListTransactionsRequest();
       case 'Stop': return $5.StopRequest();
+      case 'Withdraw': return $5.WithdrawRequest();
+      case 'ListWithdrawalRequests': return $5.ListWithdrawalRequestsRequest();
+      case 'CreateBundle': return $5.CreateBundleRequest();
+      case 'GetPendingWithdrawalBundle': return $5.GetPendingWithdrawalBundleRequest();
+      case 'GetLatestFailedWithdrawalBundleHeight': return $5.GetLatestFailedWithdrawalBundleHeightRequest();
       default: throw $core.ArgumentError('Unknown method: $methodName');
     }
   }
@@ -63,6 +73,11 @@ abstract class InquisitionServiceBase extends $pb.GeneratedService {
       case 'ListUtxos': return this.listUtxos(ctx, request as $5.ListUtxosRequest);
       case 'ListTransactions': return this.listTransactions(ctx, request as $5.ListTransactionsRequest);
       case 'Stop': return this.stop(ctx, request as $5.StopRequest);
+      case 'Withdraw': return this.withdraw(ctx, request as $5.WithdrawRequest);
+      case 'ListWithdrawalRequests': return this.listWithdrawalRequests(ctx, request as $5.ListWithdrawalRequestsRequest);
+      case 'CreateBundle': return this.createBundle(ctx, request as $5.CreateBundleRequest);
+      case 'GetPendingWithdrawalBundle': return this.getPendingWithdrawalBundle(ctx, request as $5.GetPendingWithdrawalBundleRequest);
+      case 'GetLatestFailedWithdrawalBundleHeight': return this.getLatestFailedWithdrawalBundleHeight(ctx, request as $5.GetLatestFailedWithdrawalBundleHeightRequest);
       default: throw $core.ArgumentError('Unknown method: $methodName');
     }
   }

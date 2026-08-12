@@ -322,6 +322,181 @@ const StopResponse$json = {
 final $typed_data.Uint8List stopResponseDescriptor = $convert.base64Decode(
     'CgxTdG9wUmVzcG9uc2U=');
 
+@$core.Deprecated('Use withdrawRequestDescriptor instead')
+const WithdrawRequest$json = {
+  '1': 'WithdrawRequest',
+  '2': [
+    {'1': 'address', '3': 1, '4': 1, '5': 9, '10': 'address'},
+    {'1': 'amount_sats', '3': 2, '4': 1, '5': 3, '10': 'amountSats'},
+    {'1': 'sidechain_fee_sats', '3': 3, '4': 1, '5': 3, '10': 'sidechainFeeSats'},
+    {'1': 'mainchain_fee_sats', '3': 4, '4': 1, '5': 3, '10': 'mainchainFeeSats'},
+  ],
+};
+
+/// Descriptor for `WithdrawRequest`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List withdrawRequestDescriptor = $convert.base64Decode(
+    'Cg9XaXRoZHJhd1JlcXVlc3QSGAoHYWRkcmVzcxgBIAEoCVIHYWRkcmVzcxIfCgthbW91bnRfc2'
+    'F0cxgCIAEoA1IKYW1vdW50U2F0cxIsChJzaWRlY2hhaW5fZmVlX3NhdHMYAyABKANSEHNpZGVj'
+    'aGFpbkZlZVNhdHMSLAoSbWFpbmNoYWluX2ZlZV9zYXRzGAQgASgDUhBtYWluY2hhaW5GZWVTYX'
+    'Rz');
+
+@$core.Deprecated('Use withdrawResponseDescriptor instead')
+const WithdrawResponse$json = {
+  '1': 'WithdrawResponse',
+  '2': [
+    {'1': 'txid', '3': 1, '4': 1, '5': 9, '10': 'txid'},
+  ],
+};
+
+/// Descriptor for `WithdrawResponse`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List withdrawResponseDescriptor = $convert.base64Decode(
+    'ChBXaXRoZHJhd1Jlc3BvbnNlEhIKBHR4aWQYASABKAlSBHR4aWQ=');
+
+@$core.Deprecated('Use withdrawalRequestDescriptor instead')
+const WithdrawalRequest$json = {
+  '1': 'WithdrawalRequest',
+  '2': [
+    {'1': 'txid', '3': 1, '4': 1, '5': 9, '10': 'txid'},
+    {'1': 'vout', '3': 2, '4': 1, '5': 13, '10': 'vout'},
+    {'1': 'amount_sats', '3': 3, '4': 1, '5': 3, '10': 'amountSats'},
+    {'1': 'mainchain_fee_sats', '3': 4, '4': 1, '5': 3, '10': 'mainchainFeeSats'},
+    {'1': 'payout_sats', '3': 5, '4': 1, '5': 3, '10': 'payoutSats'},
+    {'1': 'dest', '3': 6, '4': 1, '5': 9, '10': 'dest'},
+    {'1': 'owner', '3': 7, '4': 1, '5': 9, '10': 'owner'},
+  ],
+};
+
+/// Descriptor for `WithdrawalRequest`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List withdrawalRequestDescriptor = $convert.base64Decode(
+    'ChFXaXRoZHJhd2FsUmVxdWVzdBISCgR0eGlkGAEgASgJUgR0eGlkEhIKBHZvdXQYAiABKA1SBH'
+    'ZvdXQSHwoLYW1vdW50X3NhdHMYAyABKANSCmFtb3VudFNhdHMSLAoSbWFpbmNoYWluX2ZlZV9z'
+    'YXRzGAQgASgDUhBtYWluY2hhaW5GZWVTYXRzEh8KC3BheW91dF9zYXRzGAUgASgDUgpwYXlvdX'
+    'RTYXRzEhIKBGRlc3QYBiABKAlSBGRlc3QSFAoFb3duZXIYByABKAlSBW93bmVy');
+
+@$core.Deprecated('Use listWithdrawalRequestsRequestDescriptor instead')
+const ListWithdrawalRequestsRequest$json = {
+  '1': 'ListWithdrawalRequestsRequest',
+};
+
+/// Descriptor for `ListWithdrawalRequestsRequest`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List listWithdrawalRequestsRequestDescriptor = $convert.base64Decode(
+    'Ch1MaXN0V2l0aGRyYXdhbFJlcXVlc3RzUmVxdWVzdA==');
+
+@$core.Deprecated('Use listWithdrawalRequestsResponseDescriptor instead')
+const ListWithdrawalRequestsResponse$json = {
+  '1': 'ListWithdrawalRequestsResponse',
+  '2': [
+    {'1': 'requests', '3': 1, '4': 3, '5': 11, '6': '.inquisition.v1.WithdrawalRequest', '10': 'requests'},
+  ],
+};
+
+/// Descriptor for `ListWithdrawalRequestsResponse`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List listWithdrawalRequestsResponseDescriptor = $convert.base64Decode(
+    'Ch5MaXN0V2l0aGRyYXdhbFJlcXVlc3RzUmVzcG9uc2USPQoIcmVxdWVzdHMYASADKAsyIS5pbn'
+    'F1aXNpdGlvbi52MS5XaXRoZHJhd2FsUmVxdWVzdFIIcmVxdWVzdHM=');
+
+@$core.Deprecated('Use createBundleRequestDescriptor instead')
+const CreateBundleRequest$json = {
+  '1': 'CreateBundleRequest',
+  '2': [
+    {'1': 'max_requests', '3': 1, '4': 1, '5': 13, '10': 'maxRequests'},
+  ],
+};
+
+/// Descriptor for `CreateBundleRequest`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List createBundleRequestDescriptor = $convert.base64Decode(
+    'ChNDcmVhdGVCdW5kbGVSZXF1ZXN0EiEKDG1heF9yZXF1ZXN0cxgBIAEoDVILbWF4UmVxdWVzdH'
+    'M=');
+
+@$core.Deprecated('Use createBundleResponseDescriptor instead')
+const CreateBundleResponse$json = {
+  '1': 'CreateBundleResponse',
+  '2': [
+    {'1': 'm6id', '3': 1, '4': 1, '5': 9, '10': 'm6id'},
+    {'1': 'blinded_m6', '3': 2, '4': 1, '5': 9, '10': 'blindedM6'},
+    {'1': 'payout_sats', '3': 3, '4': 1, '5': 3, '10': 'payoutSats'},
+    {'1': 'mainchain_fee_sats', '3': 4, '4': 1, '5': 3, '10': 'mainchainFeeSats'},
+    {'1': 'requests', '3': 5, '4': 3, '5': 11, '6': '.inquisition.v1.WithdrawalRequest', '10': 'requests'},
+  ],
+};
+
+/// Descriptor for `CreateBundleResponse`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List createBundleResponseDescriptor = $convert.base64Decode(
+    'ChRDcmVhdGVCdW5kbGVSZXNwb25zZRISCgRtNmlkGAEgASgJUgRtNmlkEh0KCmJsaW5kZWRfbT'
+    'YYAiABKAlSCWJsaW5kZWRNNhIfCgtwYXlvdXRfc2F0cxgDIAEoA1IKcGF5b3V0U2F0cxIsChJt'
+    'YWluY2hhaW5fZmVlX3NhdHMYBCABKANSEG1haW5jaGFpbkZlZVNhdHMSPQoIcmVxdWVzdHMYBS'
+    'ADKAsyIS5pbnF1aXNpdGlvbi52MS5XaXRoZHJhd2FsUmVxdWVzdFIIcmVxdWVzdHM=');
+
+@$core.Deprecated('Use pendingBundleDescriptor instead')
+const PendingBundle$json = {
+  '1': 'PendingBundle',
+  '2': [
+    {'1': 'm6id', '3': 1, '4': 1, '5': 9, '10': 'm6id'},
+    {'1': 'txid', '3': 2, '4': 1, '5': 9, '10': 'txid'},
+    {'1': 'vout', '3': 3, '4': 1, '5': 13, '10': 'vout'},
+    {'1': 'value_sats', '3': 4, '4': 1, '5': 3, '10': 'valueSats'},
+    {'1': 'height_created', '3': 5, '4': 1, '5': 5, '10': 'heightCreated'},
+    {'1': 'requests', '3': 6, '4': 3, '5': 11, '6': '.inquisition.v1.WithdrawalRequest', '10': 'requests'},
+  ],
+};
+
+/// Descriptor for `PendingBundle`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List pendingBundleDescriptor = $convert.base64Decode(
+    'Cg1QZW5kaW5nQnVuZGxlEhIKBG02aWQYASABKAlSBG02aWQSEgoEdHhpZBgCIAEoCVIEdHhpZB'
+    'ISCgR2b3V0GAMgASgNUgR2b3V0Eh0KCnZhbHVlX3NhdHMYBCABKANSCXZhbHVlU2F0cxIlCg5o'
+    'ZWlnaHRfY3JlYXRlZBgFIAEoBVINaGVpZ2h0Q3JlYXRlZBI9CghyZXF1ZXN0cxgGIAMoCzIhLm'
+    'lucXVpc2l0aW9uLnYxLldpdGhkcmF3YWxSZXF1ZXN0UghyZXF1ZXN0cw==');
+
+@$core.Deprecated('Use getPendingWithdrawalBundleRequestDescriptor instead')
+const GetPendingWithdrawalBundleRequest$json = {
+  '1': 'GetPendingWithdrawalBundleRequest',
+};
+
+/// Descriptor for `GetPendingWithdrawalBundleRequest`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List getPendingWithdrawalBundleRequestDescriptor = $convert.base64Decode(
+    'CiFHZXRQZW5kaW5nV2l0aGRyYXdhbEJ1bmRsZVJlcXVlc3Q=');
+
+@$core.Deprecated('Use getPendingWithdrawalBundleResponseDescriptor instead')
+const GetPendingWithdrawalBundleResponse$json = {
+  '1': 'GetPendingWithdrawalBundleResponse',
+  '2': [
+    {'1': 'bundle', '3': 1, '4': 1, '5': 11, '6': '.inquisition.v1.PendingBundle', '9': 0, '10': 'bundle', '17': true},
+  ],
+  '8': [
+    {'1': '_bundle'},
+  ],
+};
+
+/// Descriptor for `GetPendingWithdrawalBundleResponse`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List getPendingWithdrawalBundleResponseDescriptor = $convert.base64Decode(
+    'CiJHZXRQZW5kaW5nV2l0aGRyYXdhbEJ1bmRsZVJlc3BvbnNlEjoKBmJ1bmRsZRgBIAEoCzIdLm'
+    'lucXVpc2l0aW9uLnYxLlBlbmRpbmdCdW5kbGVIAFIGYnVuZGxliAEBQgkKB19idW5kbGU=');
+
+@$core.Deprecated('Use getLatestFailedWithdrawalBundleHeightRequestDescriptor instead')
+const GetLatestFailedWithdrawalBundleHeightRequest$json = {
+  '1': 'GetLatestFailedWithdrawalBundleHeightRequest',
+};
+
+/// Descriptor for `GetLatestFailedWithdrawalBundleHeightRequest`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List getLatestFailedWithdrawalBundleHeightRequestDescriptor = $convert.base64Decode(
+    'CixHZXRMYXRlc3RGYWlsZWRXaXRoZHJhd2FsQnVuZGxlSGVpZ2h0UmVxdWVzdA==');
+
+@$core.Deprecated('Use getLatestFailedWithdrawalBundleHeightResponseDescriptor instead')
+const GetLatestFailedWithdrawalBundleHeightResponse$json = {
+  '1': 'GetLatestFailedWithdrawalBundleHeightResponse',
+  '2': [
+    {'1': 'height', '3': 1, '4': 1, '5': 5, '9': 0, '10': 'height', '17': true},
+  ],
+  '8': [
+    {'1': '_height'},
+  ],
+};
+
+/// Descriptor for `GetLatestFailedWithdrawalBundleHeightResponse`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List getLatestFailedWithdrawalBundleHeightResponseDescriptor = $convert.base64Decode(
+    'Ci1HZXRMYXRlc3RGYWlsZWRXaXRoZHJhd2FsQnVuZGxlSGVpZ2h0UmVzcG9uc2USGwoGaGVpZ2'
+    'h0GAEgASgFSABSBmhlaWdodIgBAUIJCgdfaGVpZ2h0');
+
 const $core.Map<$core.String, $core.dynamic> InquisitionServiceBase$json = {
   '1': 'InquisitionService',
   '2': [
@@ -336,6 +511,11 @@ const $core.Map<$core.String, $core.dynamic> InquisitionServiceBase$json = {
     {'1': 'ListUtxos', '2': '.inquisition.v1.ListUtxosRequest', '3': '.inquisition.v1.ListUtxosResponse'},
     {'1': 'ListTransactions', '2': '.inquisition.v1.ListTransactionsRequest', '3': '.inquisition.v1.ListTransactionsResponse'},
     {'1': 'Stop', '2': '.inquisition.v1.StopRequest', '3': '.inquisition.v1.StopResponse'},
+    {'1': 'Withdraw', '2': '.inquisition.v1.WithdrawRequest', '3': '.inquisition.v1.WithdrawResponse'},
+    {'1': 'ListWithdrawalRequests', '2': '.inquisition.v1.ListWithdrawalRequestsRequest', '3': '.inquisition.v1.ListWithdrawalRequestsResponse'},
+    {'1': 'CreateBundle', '2': '.inquisition.v1.CreateBundleRequest', '3': '.inquisition.v1.CreateBundleResponse'},
+    {'1': 'GetPendingWithdrawalBundle', '2': '.inquisition.v1.GetPendingWithdrawalBundleRequest', '3': '.inquisition.v1.GetPendingWithdrawalBundleResponse'},
+    {'1': 'GetLatestFailedWithdrawalBundleHeight', '2': '.inquisition.v1.GetLatestFailedWithdrawalBundleHeightRequest', '3': '.inquisition.v1.GetLatestFailedWithdrawalBundleHeightResponse'},
   ],
 };
 
@@ -365,6 +545,18 @@ const $core.Map<$core.String, $core.Map<$core.String, $core.dynamic>> Inquisitio
   '.inquisition.v1.Transaction': Transaction$json,
   '.inquisition.v1.StopRequest': StopRequest$json,
   '.inquisition.v1.StopResponse': StopResponse$json,
+  '.inquisition.v1.WithdrawRequest': WithdrawRequest$json,
+  '.inquisition.v1.WithdrawResponse': WithdrawResponse$json,
+  '.inquisition.v1.ListWithdrawalRequestsRequest': ListWithdrawalRequestsRequest$json,
+  '.inquisition.v1.ListWithdrawalRequestsResponse': ListWithdrawalRequestsResponse$json,
+  '.inquisition.v1.WithdrawalRequest': WithdrawalRequest$json,
+  '.inquisition.v1.CreateBundleRequest': CreateBundleRequest$json,
+  '.inquisition.v1.CreateBundleResponse': CreateBundleResponse$json,
+  '.inquisition.v1.GetPendingWithdrawalBundleRequest': GetPendingWithdrawalBundleRequest$json,
+  '.inquisition.v1.GetPendingWithdrawalBundleResponse': GetPendingWithdrawalBundleResponse$json,
+  '.inquisition.v1.PendingBundle': PendingBundle$json,
+  '.inquisition.v1.GetLatestFailedWithdrawalBundleHeightRequest': GetLatestFailedWithdrawalBundleHeightRequest$json,
+  '.inquisition.v1.GetLatestFailedWithdrawalBundleHeightResponse': GetLatestFailedWithdrawalBundleHeightResponse$json,
 };
 
 /// Descriptor for `InquisitionService`. Decode as a `google.protobuf.ServiceDescriptorProto`.
@@ -387,5 +579,16 @@ final $typed_data.Uint8List inquisitionServiceDescriptor = $convert.base64Decode
     'Rpb24udjEuTGlzdFV0eG9zUmVzcG9uc2USZQoQTGlzdFRyYW5zYWN0aW9ucxInLmlucXVpc2l0'
     'aW9uLnYxLkxpc3RUcmFuc2FjdGlvbnNSZXF1ZXN0GiguaW5xdWlzaXRpb24udjEuTGlzdFRyYW'
     '5zYWN0aW9uc1Jlc3BvbnNlEkEKBFN0b3ASGy5pbnF1aXNpdGlvbi52MS5TdG9wUmVxdWVzdBoc'
-    'LmlucXVpc2l0aW9uLnYxLlN0b3BSZXNwb25zZQ==');
+    'LmlucXVpc2l0aW9uLnYxLlN0b3BSZXNwb25zZRJNCghXaXRoZHJhdxIfLmlucXVpc2l0aW9uLn'
+    'YxLldpdGhkcmF3UmVxdWVzdBogLmlucXVpc2l0aW9uLnYxLldpdGhkcmF3UmVzcG9uc2USdwoW'
+    'TGlzdFdpdGhkcmF3YWxSZXF1ZXN0cxItLmlucXVpc2l0aW9uLnYxLkxpc3RXaXRoZHJhd2FsUm'
+    'VxdWVzdHNSZXF1ZXN0Gi4uaW5xdWlzaXRpb24udjEuTGlzdFdpdGhkcmF3YWxSZXF1ZXN0c1Jl'
+    'c3BvbnNlElkKDENyZWF0ZUJ1bmRsZRIjLmlucXVpc2l0aW9uLnYxLkNyZWF0ZUJ1bmRsZVJlcX'
+    'Vlc3QaJC5pbnF1aXNpdGlvbi52MS5DcmVhdGVCdW5kbGVSZXNwb25zZRKDAQoaR2V0UGVuZGlu'
+    'Z1dpdGhkcmF3YWxCdW5kbGUSMS5pbnF1aXNpdGlvbi52MS5HZXRQZW5kaW5nV2l0aGRyYXdhbE'
+    'J1bmRsZVJlcXVlc3QaMi5pbnF1aXNpdGlvbi52MS5HZXRQZW5kaW5nV2l0aGRyYXdhbEJ1bmRs'
+    'ZVJlc3BvbnNlEqQBCiVHZXRMYXRlc3RGYWlsZWRXaXRoZHJhd2FsQnVuZGxlSGVpZ2h0EjwuaW'
+    '5xdWlzaXRpb24udjEuR2V0TGF0ZXN0RmFpbGVkV2l0aGRyYXdhbEJ1bmRsZUhlaWdodFJlcXVl'
+    'c3QaPS5pbnF1aXNpdGlvbi52MS5HZXRMYXRlc3RGYWlsZWRXaXRoZHJhd2FsQnVuZGxlSGVpZ2'
+    'h0UmVzcG9uc2U=');
 

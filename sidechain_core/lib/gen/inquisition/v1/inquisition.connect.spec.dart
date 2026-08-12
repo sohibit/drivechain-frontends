@@ -99,4 +99,46 @@ abstract final class InquisitionService {
     inquisitionv1inquisition.StopRequest.new,
     inquisitionv1inquisition.StopResponse.new,
   );
+
+  /// Peg out. The coins are held, not destroyed: they stay yours until the
+  /// mainchain pays out the bundle carrying this, and return if it never does.
+  static const withdraw = connect.Spec(
+    '/$name/Withdraw',
+    connect.StreamType.unary,
+    inquisitionv1inquisition.WithdrawRequest.new,
+    inquisitionv1inquisition.WithdrawResponse.new,
+  );
+
+  /// Withdrawals waiting to be bundled, oldest first.
+  static const listWithdrawalRequests = connect.Spec(
+    '/$name/ListWithdrawalRequests',
+    connect.StreamType.unary,
+    inquisitionv1inquisition.ListWithdrawalRequestsRequest.new,
+    inquisitionv1inquisition.ListWithdrawalRequestsResponse.new,
+  );
+
+  /// Sweep the oldest pending withdrawals into a bundle for the next block, and
+  /// return the blinded M6 to hand to the enforcer.
+  static const createBundle = connect.Spec(
+    '/$name/CreateBundle',
+    connect.StreamType.unary,
+    inquisitionv1inquisition.CreateBundleRequest.new,
+    inquisitionv1inquisition.CreateBundleResponse.new,
+  );
+
+  /// The bundle awaiting a mainchain verdict, if any.
+  static const getPendingWithdrawalBundle = connect.Spec(
+    '/$name/GetPendingWithdrawalBundle',
+    connect.StreamType.unary,
+    inquisitionv1inquisition.GetPendingWithdrawalBundleRequest.new,
+    inquisitionv1inquisition.GetPendingWithdrawalBundleResponse.new,
+  );
+
+  /// Height of the most recent block that handed a failed bundle back.
+  static const getLatestFailedWithdrawalBundleHeight = connect.Spec(
+    '/$name/GetLatestFailedWithdrawalBundleHeight',
+    connect.StreamType.unary,
+    inquisitionv1inquisition.GetLatestFailedWithdrawalBundleHeightRequest.new,
+    inquisitionv1inquisition.GetLatestFailedWithdrawalBundleHeightResponse.new,
+  );
 }
