@@ -807,6 +807,7 @@ func (o *Orchestrator) StartWithL1(ctx context.Context, target string, opts Star
 		o.prepareCoreArgs(&opts)
 		o.prepareEnforcerArgs(&opts)
 		o.injectSidechainStarter(config, &opts)
+		o.injectCoreDerivedArgs(config, &opts)
 		o.injectHeadlessForForcedBackend(config, &opts)
 
 		// Electrum: skip the local L1 boot entirely and start the target alone.
@@ -866,6 +867,42 @@ func (o *Orchestrator) prepareEnforcerArgs(opts *StartOpts) {
 // injectSidechainStarter writes the sidechain seed to a temp file and appends
 // --mnemonic-seed-phrase-path=... to opts.TargetArgs for chainLayer==2 binaries.
 // Dart binary_provider.dart L314-326.
+// injectCoreDerivedArgs tells a Bitcoin Core derived sidechain where to live and
+// what it is. Without them it starts on mainnet in Core's own datadir, because
+// nothing else on this path passes a Core binary anything.
+func (o *Orchestrator) injectCoreDerivedArgs(cfg BinaryConfig, opts *StartOpts) {
+	// Inquisition is the only Bitcoin Core derived sidechain today. Matched by
+	// name rather than a config flag so this stays one place to change.
+	if cfg.Name != "inquisition" || len(opts.TargetArgs) > 0 {
+		return
+	}
+	dirs, ok := config.DirConfigByName(cfg.Name)
+	if !ok {
+		o.log.Warn().Str("binary", cfg.Name).Msg("no dir config; cannot place the sidechain datadir")
+		return
+	}
+	network := config.NetworkFromString(o.CurrentNetwork())
+
+	opts.TargetArgs = append(opts.TargetArgs,
+		// Core names the chain, not the network: testnet is "test".
+		fmt.Sprintf("-chain=%s", network.CoreSection()),
+		fmt.Sprintf("-datadir=%s", dirs.RootDir()),
+		fmt.Sprintf("-rpcport=%d", cfg.Port),
+		// Its own P2P port too: on regtest a Core sidechain defaults to the
+		// same 18445 the mainchain is already listening on, and the second one
+		// to start simply exits.
+		fmt.Sprintf("-port=%d", cfg.Port+1),
+		fmt.Sprintf("-sidechainslot=%d", cfg.Slot),
+		// Settling a failed bundle means handing back exactly the requests it
+		// swept, and the only record of those is the transaction that opened it.
+		"-txindex",
+	)
+	if enforcer, ok := o.Configs()["enforcer"]; ok {
+		opts.TargetArgs = append(opts.TargetArgs, fmt.Sprintf("-enforcerport=%d", enforcer.Port))
+	}
+	o.log.Info().Strs("args", opts.TargetArgs).Str("binary", cfg.Name).Msg("core derived sidechain args")
+}
+
 func (o *Orchestrator) injectSidechainStarter(config BinaryConfig, opts *StartOpts) {
 	if config.ChainLayer != 2 || config.Slot <= 0 || o.WalletSvc == nil {
 		return
